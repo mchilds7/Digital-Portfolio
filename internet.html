@@ -36,77 +36,91 @@ button:not(:disabled),[role="button"]{cursor:pointer}
   <!-- Header / Subpage Navigation -->
   <header class="site-header" id="header">
     <div class="container nav-container">
-      <a href="index.html" class="brand-logo" title="Return to Main Portfolio">
+      <a href="index.html#hero" class="brand-logo" aria-label="Mekhi Childs Digital Portfolio, home">
         <span class="logo-symbol">&lt;/&gt;</span>
-        <span class="logo-text">Mekhi Digital Portfolio<span class="accent-dot">.</span></span>
+        <span class="logo-text">Mekhi Childs<span class="accent-dot">.</span></span>
       </a>
 
-      <!-- Desktop Tab Bar Navigation -->
-      <nav class="desktop-nav" aria-label="Internet Architecture Navigation">
+      <!-- Desktop navigation (identical on every page) -->
+      <nav class="desktop-nav" aria-label="Main Navigation">
         <ul class="nav-links">
-          <li><a href="index.html" class="back-nav-link">← Portfolio Home</a></li>
-          <li><a href="security.html" class="nav-link tab-highlight-security">🛡️ Security</a></li>
-          <li><a href="digital-citizenship.html" class="nav-link tab-highlight-dc">🌐 Digital Citizenship</a></li>
-          <li><a href="software.html" class="nav-link">💻 Software</a></li>
-          <li><a href="hardware.html" class="nav-link tab-highlight-hardware">🔧 Hardware</a></li>
-          <li><a href="storage.html" class="nav-link">💾 Storage</a></li>
-          <li><a href="io.html" class="nav-link tab-highlight-io">⌨️ I/O Devices</a></li>
-          <li><a href="#part1" class="nav-link tab-highlight-internet">⚡ Part 1: Tech</a></li>
-          <li><a href="#part2" class="nav-link" style="color: #a855f7; font-weight: 600;">🤖 Part 2: Chatbot</a></li>
-          <li><a href="#part3" class="nav-link" style="color: #10b981; font-weight: 600;">👤 Part 3: Digital Person</a></li>
-          <li><a href="#core-questions" class="nav-link">Key Questions</a></li>
-          <li><a href="#architecture" class="nav-link">Architecture</a></li>
-          <li><a href="#protocols" class="nav-link">Protocols</a></li>
-          <li><a href="#evolution" class="nav-link">Web Evolution</a></li>
-          <li><a href="#simulator" class="nav-link">Simulator</a></li>
-          <li><a href="#quiz" class="nav-link">Quiz</a></li>
-          <li><a href="#checklist" class="nav-link">Checklist</a></li>
+          <li><a href="index.html" class="nav-link" data-nav="home">Home</a></li>
+          <li class="nav-dd" data-dd="portfolio">
+            <button type="button" class="nav-link nav-dd-btn" aria-haspopup="true" aria-expanded="false">Portfolio <span class="nav-caret" aria-hidden="true">▾</span></button>
+            <ul class="nav-menu" role="menu">
+              <li><a href="index.html#about" class="nav-menu-link">About Me</a></li>
+              <li><a href="index.html#education" class="nav-menu-link">Education</a></li>
+              <li><a href="index.html#skills" class="nav-menu-link">Skills</a></li>
+              <li><a href="index.html#projects" class="nav-menu-link">Projects</a></li>
+              <li><a href="index.html#ai" class="nav-menu-link">AI in College</a></li>
+              <li><a href="index.html#contact" class="nav-menu-link">Contact</a></li>
+              <li><a href="index.html#sitemap" class="nav-menu-link">Site Map</a></li>
+            </ul>
+          </li>
+          <li class="nav-dd" data-dd="topics">
+            <button type="button" class="nav-link nav-dd-btn" aria-haspopup="true" aria-expanded="false">Course Topics <span class="nav-caret" aria-hidden="true">▾</span></button>
+            <ul class="nav-menu" role="menu">
+              <li><a href="digital-citizenship.html" class="nav-menu-link">🌐 Digital Citizenship</a></li>
+              <li><a href="internet.html" class="nav-menu-link">⚡ The Internet</a></li>
+              <li><a href="software.html" class="nav-menu-link">💻 Software</a></li>
+              <li><a href="hardware.html" class="nav-menu-link">🔧 Hardware</a></li>
+              <li><a href="storage.html" class="nav-menu-link">💾 Storage</a></li>
+              <li><a href="security.html" class="nav-menu-link">🛡️ Security</a></li>
+              <li><a href="io.html" class="nav-menu-link">⌨️ Input &amp; Output Devices</a></li>
+            </ul>
+          </li>
+          <li><a href="index.html#ai-agent" class="nav-link" data-nav="movie">🎬 AI Movie Agent</a></li>
+          <li class="nav-dd" data-dd="onpage" hidden>
+            <button type="button" class="nav-link nav-dd-btn" aria-haspopup="true" aria-expanded="false">On This Page <span class="nav-caret" aria-hidden="true">▾</span></button>
+            <ul class="nav-menu" role="menu"></ul>
+          </li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <!-- Return Link CTA -->
-        <a href="index.html#projects" class="btn btn-secondary nav-cta">All Coursework</a>
-
-        <!-- Mobile Menu Toggle Button -->
-        <button type="button" id="menu-toggle" class="icon-btn mobile-only" aria-label="Open navigation menu">
-          <svg class="hamburger-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-          <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
+        <!-- Live date and time (updated by site-enhance.js) -->
+        <div class="nav-clock" title="Your current date and time">
+          <time class="clock-time" id="nav-time" datetime="">--:--:--</time>
+          <time class="clock-date" id="nav-date" datetime="">&nbsp;</time>
+        </div>
+        <a href="index.html#contact" class="btn btn-primary nav-cta">Get in Touch</a>
+        <button type="button" id="menu-toggle" class="icon-btn mobile-only" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="hamburger-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Drawer Navigation -->
+    <!-- Mobile drawer -->
     <div id="mobile-menu" class="mobile-drawer">
+      <p class="drawer-heading">Menu</p>
       <ul class="mobile-nav-links">
-        <li><a href="index.html" class="mobile-nav-link font-bold text-primary">← Return to Main Portfolio</a></li>
-        <li><a href="security.html" class="mobile-nav-link font-bold" style="color: #10b981;">🛡️ Security Guide</a></li>
-        <li><a href="digital-citizenship.html" class="mobile-nav-link text-primary font-bold">🌐 Digital Citizenship Webpage</a></li>
-        <li><a href="software.html" class="mobile-nav-link">💻 Software Guide</a></li>
-        <li><a href="hardware.html" class="mobile-nav-link font-bold" style="color: #fb7185;">🔧 Computer Hardware</a></li>
-        <li><a href="storage.html" class="mobile-nav-link font-bold" style="color: #fbbf24;">💾 Storage Devices</a></li>
-        <li><a href="io.html" class="mobile-nav-link font-bold" style="color: #f59e0b;">⌨️ Input &amp; Output Devices</a></li>
-        <li><a href="#part1" class="mobile-nav-link font-bold" style="color: #06b6d4;">⚡ Part 1: Internet Technologies</a></li>
-        <li><a href="#part2" class="mobile-nav-link font-bold" style="color: #a855f7;">🤖 Part 2: AI Chatbot</a></li>
-        <li><a href="#part3" class="mobile-nav-link font-bold" style="color: #10b981;">👤 Part 3: AI Digital Person</a></li>
-        <li><a href="digital-citizenship.html" class="mobile-nav-link text-primary font-bold">🌐 Digital Citizenship Webpage</a></li>
-        <li><a href="#core-questions" class="mobile-nav-link">❓ Essential Questions & Answers</a></li>
-        <li><a href="#architecture" class="mobile-nav-link">Global Architecture & URL Anatomy</a></li>
-        <li><a href="#protocols" class="mobile-nav-link">TCP/IP Protocol Stack</a></li>
-        <li><a href="#evolution" class="mobile-nav-link">Web 1.0 to Web 3.0 & Deep Web</a></li>
-        <li><a href="#simulator" class="mobile-nav-link font-bold" style="color: #06b6d4;">⚡ Packet & DNS Simulator</a></li>
-        <li><a href="#quiz" class="mobile-nav-link">Interactive Quiz</a></li>
-        <li><a href="#checklist" class="mobile-nav-link">Network Hygiene Checklist</a></li>
+        <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+        <li><a href="index.html#ai-agent" class="mobile-nav-link">🎬 AI Movie Agent</a></li>
+      </ul>
+      <p class="drawer-heading">Portfolio</p>
+      <ul class="mobile-nav-links">
+        <li><a href="index.html#about" class="mobile-nav-link">About Me</a></li>
+        <li><a href="index.html#education" class="mobile-nav-link">Education</a></li>
+        <li><a href="index.html#skills" class="mobile-nav-link">Skills</a></li>
+        <li><a href="index.html#projects" class="mobile-nav-link">Projects</a></li>
+        <li><a href="index.html#ai" class="mobile-nav-link">AI in College</a></li>
+        <li><a href="index.html#contact" class="mobile-nav-link">Contact</a></li>
+        <li><a href="index.html#sitemap" class="mobile-nav-link">Site Map</a></li>
+      </ul>
+      <p class="drawer-heading">Course Topics</p>
+      <ul class="mobile-nav-links">
+        <li><a href="digital-citizenship.html" class="mobile-nav-link">🌐 Digital Citizenship</a></li>
+        <li><a href="internet.html" class="mobile-nav-link">⚡ The Internet</a></li>
+        <li><a href="software.html" class="mobile-nav-link">💻 Software</a></li>
+        <li><a href="hardware.html" class="mobile-nav-link">🔧 Hardware</a></li>
+        <li><a href="storage.html" class="mobile-nav-link">💾 Storage</a></li>
+        <li><a href="security.html" class="mobile-nav-link">🛡️ Security</a></li>
+        <li><a href="io.html" class="mobile-nav-link">⌨️ Input &amp; Output Devices</a></li>
       </ul>
       <div class="mobile-drawer-footer">
-        <a href="index.html#contact" class="btn btn-primary w-full">Connect with Mekhi</a>
+        <p class="drawer-clock"><time id="drawer-datetime" datetime="">&nbsp;</time></p>
+        <a href="index.html#contact" class="btn btn-primary w-full">Let's Connect</a>
       </div>
     </div>
   </header>
@@ -129,7 +143,7 @@ button:not(:disabled),[role="button"]{cursor:pointer}
           </p>
 
           <div class="hero-cta-group">
-            <a href="#part1" class="btn btn-primary" style="border-color: rgba(6, 182, 212, 0.4); color: #22d3ee;">
+            <a href="#part1" class="btn btn-primary" style="border-color: rgba(96, 165, 250, 0.4); color: var(--primary-hover);">
               ⚡ Part 1: Tech ↓
             </a>
             <a href="#part2" class="btn btn-primary" style="border-color: rgba(168, 85, 247, 0.5); color: #c084fc; background: rgba(168, 85, 247, 0.12);">
@@ -221,8 +235,8 @@ button:not(:disabled),[role="button"]{cursor:pointer}
             </figcaption>
           </figure>
 
-          <div style="background: rgba(6, 182, 212, 0.08); border-left: 4px solid #06b6d4; border-radius: var(--radius-sm); padding: 1rem 1.25rem; margin-top: 1.25rem;">
-            <strong style="color: #22d3ee; font-size: 0.9rem;">Key Student Takeaway:</strong>
+          <div style="background: rgba(96, 165, 250, 0.08); border-left: 4px solid var(--primary-hover); border-radius: var(--radius-sm); padding: 1rem 1.25rem; margin-top: 1.25rem;">
+            <strong style="color: var(--primary-hover); font-size: 0.9rem;">Key Student Takeaway:</strong>
             <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.25rem; line-height: 1.55;">
               The Internet works because of decentralized collaboration. By breaking data into packets and routing them dynamically across an interconnected web of fiber optics and routers, the system is naturally self-healing and resistant to single points of failure.
             </p>
@@ -290,9 +304,9 @@ button:not(:disabled),[role="button"]{cursor:pointer}
             When I enter an address into a browser like Google Chrome, Apple Safari, Mozilla Firefox, or Microsoft Edge, the browser executes a complex multi-step pipeline documented by the <a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer" class="content-link content-link-external">Mozilla Developer Network (MDN) Web Docs</a>:
           </p>
 
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
             <div style="background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 1rem;">
-              <h5 style="color: #38bdf8; font-size: 0.95rem; margin-bottom: 0.35rem;">1. Fetching (HTTP/HTTPS)</h5>
+              <h5 style="color: var(--primary-hover); font-size: 0.95rem; margin-bottom: 0.35rem;">1. Fetching (HTTP/HTTPS)</h5>
               <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
                 The browser contacts the remote server using HTTP or encrypted HTTPS protocols, negotiates TLS encryption, and downloads HTML, CSS stylesheets, images, and JavaScript script files.
               </p>
@@ -853,15 +867,15 @@ button:not(:disabled),[role="button"]{cursor:pointer}
             <p class="layer-desc">
               Manages host-to-host end-to-end communication, segmentation, flow control, and port multiplexing. Crucially dictates whether communication prioritizes <strong>guaranteed reliability</strong> or <strong>minimum latency</strong>:
             </p>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1rem; margin-bottom: 1rem;">
               <div style="background: rgba(168, 85, 247, 0.08); border: 1px solid rgba(168, 85, 247, 0.25); border-radius: var(--radius-sm); padding: 0.85rem;">
                 <strong style="color: #c084fc;">TCP (Transmission Control Protocol):</strong>
                 <p style="font-size: 0.825rem; color: var(--text-secondary); margin-top: 0.25rem;">
                   Connection-oriented. Uses a <strong>3-Way Handshake (SYN → SYN-ACK → ACK)</strong>. Guarantees every packet arrives in order with zero loss via ACKs and automated retransmission. Essential for web browsing (HTTP), banking, email, and files.
                 </p>
               </div>
-              <div style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: var(--radius-sm); padding: 0.85rem;">
-                <strong style="color: #38bdf8;">UDP (User Datagram Protocol):</strong>
+              <div style="background: rgba(96, 165, 250, 0.08); border: 1px solid rgba(96, 165, 250, 0.25); border-radius: var(--radius-sm); padding: 0.85rem;">
+                <strong style="color: var(--primary-hover);">UDP (User Datagram Protocol):</strong>
                 <p style="font-size: 0.825rem; color: var(--text-secondary); margin-top: 0.25rem;">
                   Connectionless and lightweight. "Fire and forget" with no handshakes or retransmission overhead. Dropped packets are ignored. Essential for live video streaming (Zoom, Twitch), online multiplayer gaming, and fast DNS queries.
                 </p>
@@ -1524,7 +1538,7 @@ if(pThread&&pInput){
   raw=(raw||'').trim();if(!raw||pBusy)return;pBusy=true;pInput.value='';pAdd('user',raw,true);
   var ty=document.createElement('div');ty.className='chat-msg-row bot-row';ty.appendChild(pAvatar());
   var tb=document.createElement('div');tb.className='chat-bubble typing-bubble';tb.innerHTML='<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';ty.appendChild(tb);pThread.appendChild(ty);pThread.scrollTop=pThread.scrollHeight;
-  if(pStatus){pStatus.textContent='● Your digital person is thinking...';pStatus.style.color='#06b6d4'}
+  if(pStatus){pStatus.textContent='● Your digital person is thinking...';pStatus.style.color='var(--primary-hover)'}
   var t0=Date.now();
   pReply(raw).then(function(h){setTimeout(function(){ty.remove();pAdd('bot',h+'<span class="chat-timestamp">Just now</span>');pBusy=false;if(pStatus){pStatus.textContent='● Ready';pStatus.style.color='#10b981'}pInput.focus()},Math.max(0,550-(Date.now()-t0)))})}
  document.addEventListener('submit',function(e){if(e.target&&e.target.id==='digital-person-chat-form'){e.preventDefault();e.stopImmediatePropagation();pSend(pInput.value)}},true);

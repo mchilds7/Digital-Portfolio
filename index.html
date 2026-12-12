@@ -40,82 +40,91 @@ button:not(:disabled),[role="button"]{cursor:pointer}
   <!-- Header / Navigation Tabs -->
   <header class="site-header" id="header">
     <div class="container nav-container">
-      <a href="#hero" class="brand-logo">
+      <a href="index.html#hero" class="brand-logo" aria-label="Mekhi Childs Digital Portfolio, home">
         <span class="logo-symbol">&lt;/&gt;</span>
-        <span class="logo-text">Mekhi Digital Portfolio<span class="accent-dot">.</span></span>
+        <span class="logo-text">Mekhi Childs<span class="accent-dot">.</span></span>
       </a>
 
-      <!-- Desktop Tab Bar Navigation -->
+      <!-- Desktop navigation (identical on every page) -->
       <nav class="desktop-nav" aria-label="Main Navigation">
         <ul class="nav-links">
-          <li><a href="#about" class="nav-link">About Me</a></li>
-          <li><a href="#education" class="nav-link">Education</a></li>
-          <li><a href="#skills" class="nav-link">Skills</a></li>
-          <li><a href="#projects" class="nav-link">Projects</a></li>
-          <li><a href="digital-citizenship.html" class="nav-link tab-highlight-dc">🌐 Digital Citizenship</a></li>
-          <li><a href="internet.html" class="nav-link tab-highlight-internet">⚡ The Internet</a></li>
-          <li><a href="software.html" class="nav-link">💻 Software</a></li>
-          <li><a href="hardware.html" class="nav-link tab-highlight-hardware">🔧 Hardware</a></li>
-          <li><a href="storage.html" class="nav-link">💾 Storage</a></li>
-          <li><a href="security.html" class="nav-link tab-highlight-security">🛡️ Security</a></li>
-          <li><a href="io.html" class="nav-link tab-highlight-io">⌨️ I/O Devices</a></li>
-          <li><a href="#ai-agent" class="nav-link tab-highlight-movie">🎬 AI Movie Agent</a></li>
-          <li><a href="#ai" class="nav-link tab-highlight-ai">🤖 AI</a></li>
-          <li><a href="#contact" class="nav-link">Contact</a></li>
+          <li><a href="index.html" class="nav-link" data-nav="home">Home</a></li>
+          <li class="nav-dd" data-dd="portfolio">
+            <button type="button" class="nav-link nav-dd-btn" aria-haspopup="true" aria-expanded="false">Portfolio <span class="nav-caret" aria-hidden="true">▾</span></button>
+            <ul class="nav-menu" role="menu">
+              <li><a href="index.html#about" class="nav-menu-link">About Me</a></li>
+              <li><a href="index.html#education" class="nav-menu-link">Education</a></li>
+              <li><a href="index.html#skills" class="nav-menu-link">Skills</a></li>
+              <li><a href="index.html#projects" class="nav-menu-link">Projects</a></li>
+              <li><a href="index.html#ai" class="nav-menu-link">AI in College</a></li>
+              <li><a href="index.html#contact" class="nav-menu-link">Contact</a></li>
+              <li><a href="index.html#sitemap" class="nav-menu-link">Site Map</a></li>
+            </ul>
+          </li>
+          <li class="nav-dd" data-dd="topics">
+            <button type="button" class="nav-link nav-dd-btn" aria-haspopup="true" aria-expanded="false">Course Topics <span class="nav-caret" aria-hidden="true">▾</span></button>
+            <ul class="nav-menu" role="menu">
+              <li><a href="digital-citizenship.html" class="nav-menu-link">🌐 Digital Citizenship</a></li>
+              <li><a href="internet.html" class="nav-menu-link">⚡ The Internet</a></li>
+              <li><a href="software.html" class="nav-menu-link">💻 Software</a></li>
+              <li><a href="hardware.html" class="nav-menu-link">🔧 Hardware</a></li>
+              <li><a href="storage.html" class="nav-menu-link">💾 Storage</a></li>
+              <li><a href="security.html" class="nav-menu-link">🛡️ Security</a></li>
+              <li><a href="io.html" class="nav-menu-link">⌨️ Input &amp; Output Devices</a></li>
+            </ul>
+          </li>
+          <li><a href="index.html#ai-agent" class="nav-link" data-nav="movie">🎬 AI Movie Agent</a></li>
+          <li class="nav-dd" data-dd="onpage" hidden>
+            <button type="button" class="nav-link nav-dd-btn" aria-haspopup="true" aria-expanded="false">On This Page <span class="nav-caret" aria-hidden="true">▾</span></button>
+            <ul class="nav-menu" role="menu"></ul>
+          </li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <!-- Site Map Quick Jump Button -->
-        <a href="#sitemap" class="btn btn-secondary sitemap-nav-btn" title="View Site Map Tree">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="6" y1="3" x2="6" y2="15"></line>
-            <circle cx="18" cy="6" r="3"></circle>
-            <circle cx="6" cy="18" r="3"></circle>
-            <path d="M18 9a9 9 0 0 1-9 9"></path>
-          </svg>
-          <span>Site Map</span>
-        </a>
-
-        <!-- Get In Touch CTA -->
-        <a href="#contact" class="btn btn-primary nav-cta">Get in Touch</a>
-
-        <!-- Mobile Menu Toggle Button -->
-        <button type="button" id="menu-toggle" class="icon-btn mobile-only" aria-label="Open navigation menu">
-          <svg class="hamburger-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-          <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
+        <!-- Live date and time (updated by site-enhance.js) -->
+        <div class="nav-clock" title="Your current date and time">
+          <time class="clock-time" id="nav-time" datetime="">--:--:--</time>
+          <time class="clock-date" id="nav-date" datetime="">&nbsp;</time>
+        </div>
+        <a href="index.html#contact" class="btn btn-primary nav-cta">Get in Touch</a>
+        <button type="button" id="menu-toggle" class="icon-btn mobile-only" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="hamburger-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Drawer Navigation -->
+    <!-- Mobile drawer -->
     <div id="mobile-menu" class="mobile-drawer">
+      <p class="drawer-heading">Menu</p>
       <ul class="mobile-nav-links">
-        <li><a href="#about" class="mobile-nav-link">About Me</a></li>
-        <li><a href="#education" class="mobile-nav-link">Education</a></li>
-        <li><a href="#skills" class="mobile-nav-link">Skills</a></li>
-        <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
-        <li><a href="digital-citizenship.html" class="mobile-nav-link text-primary font-bold">🌐 Digital Citizenship Webpage</a></li>
-        <li><a href="internet.html" class="mobile-nav-link font-bold" style="color: #06b6d4;">⚡ The Internet & Protocols</a></li>
-        <li><a href="software.html" class="mobile-nav-link">💻 Software Guide</a></li>
-        <li><a href="hardware.html" class="mobile-nav-link font-bold" style="color: #fb7185;">🔧 Computer Hardware</a></li>
-        <li><a href="storage.html" class="mobile-nav-link font-bold" style="color: #fbbf24;">💾 Storage Devices</a></li>
-        <li><a href="security.html" class="mobile-nav-link font-bold" style="color: #10b981;">🛡️ Security Guide</a></li>
-        <li><a href="io.html" class="mobile-nav-link font-bold" style="color: #f59e0b;">⌨️ Input &amp; Output Devices</a></li>
-        <li><a href="#ai-agent" class="mobile-nav-link font-bold" style="color: #c084fc;">🎬 AI Movie Agent</a></li>
-        <li><a href="#ai" class="mobile-nav-link">AI in College</a></li>
-        <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
-        <li><a href="#sitemap" class="mobile-nav-link">Interactive Site Map Tree</a></li>
+        <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+        <li><a href="index.html#ai-agent" class="mobile-nav-link">🎬 AI Movie Agent</a></li>
+      </ul>
+      <p class="drawer-heading">Portfolio</p>
+      <ul class="mobile-nav-links">
+        <li><a href="index.html#about" class="mobile-nav-link">About Me</a></li>
+        <li><a href="index.html#education" class="mobile-nav-link">Education</a></li>
+        <li><a href="index.html#skills" class="mobile-nav-link">Skills</a></li>
+        <li><a href="index.html#projects" class="mobile-nav-link">Projects</a></li>
+        <li><a href="index.html#ai" class="mobile-nav-link">AI in College</a></li>
+        <li><a href="index.html#contact" class="mobile-nav-link">Contact</a></li>
+        <li><a href="index.html#sitemap" class="mobile-nav-link">Site Map</a></li>
+      </ul>
+      <p class="drawer-heading">Course Topics</p>
+      <ul class="mobile-nav-links">
+        <li><a href="digital-citizenship.html" class="mobile-nav-link">🌐 Digital Citizenship</a></li>
+        <li><a href="internet.html" class="mobile-nav-link">⚡ The Internet</a></li>
+        <li><a href="software.html" class="mobile-nav-link">💻 Software</a></li>
+        <li><a href="hardware.html" class="mobile-nav-link">🔧 Hardware</a></li>
+        <li><a href="storage.html" class="mobile-nav-link">💾 Storage</a></li>
+        <li><a href="security.html" class="mobile-nav-link">🛡️ Security</a></li>
+        <li><a href="io.html" class="mobile-nav-link">⌨️ Input &amp; Output Devices</a></li>
       </ul>
       <div class="mobile-drawer-footer">
-        <a href="#contact" class="btn btn-primary w-full">Let's Connect</a>
+        <p class="drawer-clock"><time id="drawer-datetime" datetime="">&nbsp;</time></p>
+        <a href="index.html#contact" class="btn btn-primary w-full">Let's Connect</a>
       </div>
     </div>
   </header>
@@ -129,6 +138,12 @@ button:not(:disabled),[role="button"]{cursor:pointer}
             <span class="status-indicator"></span>
             Intro to Technology Project • Caldwell University
           </div>
+          <div class="live-now" role="group" aria-label="Welcome and current date and time">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="hero-greeting">Welcome</span>
+            <span class="live-sep" aria-hidden="true">•</span>
+            <time id="hero-datetime" datetime="">&nbsp;</time>
+          </div>
           <h1 class="hero-title">
             Hi, I'm <span class="gradient-text">Mekhi Childs</span>.<br>
             Welcome to my Digital Portfolio.
@@ -137,8 +152,8 @@ button:not(:disabled),[role="button"]{cursor:pointer}
             Undergraduate student at <strong>Caldwell University</strong>. This digital portfolio is created for my <strong>Introduction to Technology</strong> course, highlighting my core strengths in critical thinking, analytical reasoning, clear communication, and computer fundamentals, while exploring coursework topics in technology safety, digital citizenship, and everyday AI tools.
           </p>
           <div class="hero-cta-group">
-            <a href="digital-citizenship.html" class="btn btn-primary" style="border-color: rgba(56, 189, 248, 0.4); color: #38bdf8;">🌐 Digital Citizenship</a>
-            <a href="internet.html" class="btn btn-secondary" style="border-color: rgba(6, 182, 212, 0.4); color: #22d3ee;">⚡ The Internet</a>
+            <a href="digital-citizenship.html" class="btn btn-primary">🌐 Digital Citizenship</a>
+            <a href="internet.html" class="btn btn-secondary">⚡ The Internet</a>
             <a href="#projects" class="btn btn-secondary">Current Project</a>
             <a href="#about" class="btn btn-secondary">About Me</a>
             <a href="#skills" class="btn btn-secondary">Skills</a>
@@ -285,7 +300,7 @@ button:not(:disabled),[role="button"]{cursor:pointer}
               <!-- Branch 6: Digital Citizenship (Dedicated Webpage) -->
               <div class="tree-branch branch-dc">
                 <div class="branch-connector">├──</div>
-                <a href="digital-citizenship.html" class="tree-node highlight-dc" style="border-color: rgba(56, 189, 248, 0.4);">
+                <a href="digital-citizenship.html" class="tree-node highlight-dc" style="border-color: rgba(96, 165, 250, 0.4);">
                   <span class="node-icon">🌐</span>
                   <div class="node-text">
                     <strong>Digital Citizenship (Dedicated Page)</strong>
@@ -678,7 +693,7 @@ button:not(:disabled),[role="button"]{cursor:pointer}
                 Dedicated interactive web resource exploring digital citizenship, online privacy, digital law, the 9 Core Elements, the REP Framework, and an interactive self-assessment quiz.
               </p>
               <div class="project-footer">
-                <a href="digital-citizenship.html" class="project-link" style="color: #38bdf8; font-weight: 600;">
+                <a href="digital-citizenship.html" class="project-link" style="color: var(--primary-hover); font-weight: 600;">
                   Open Digital Citizenship Page
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -691,7 +706,7 @@ button:not(:disabled),[role="button"]{cursor:pointer}
 
           <!-- Project 5: The Internet & Networking Architecture Webpage -->
           <div class="project-card card">
-            <div class="project-banner" style="background: linear-gradient(135deg, #0f766e 0%, #06b6d4 100%);">
+            <div class="project-banner" style="background: linear-gradient(135deg, #0f766e 0%, var(--primary-hover) 100%);">
               <div class="banner-badge">Interactive Webpage</div>
               <span class="project-icon-badge">⚡</span>
             </div>
@@ -707,7 +722,7 @@ button:not(:disabled),[role="button"]{cursor:pointer}
                 Coursework showcase featuring <strong>Part 1: Internet Technologies</strong> (How the Internet Works, ISPs, Web Browsers, and Search Engines with educational diagrams) and <strong>Part 2: AI Chatbot (NetBot AI)</strong> for conversational inquiries, alongside the 4-layer TCP/IP protocol stack, DNS resolution, and a live 7-step Packet Flight Simulator.
               </p>
               <div class="project-footer">
-                <a href="internet.html" class="project-link" style="color: #22d3ee; font-weight: 600;">
+                <a href="internet.html" class="project-link" style="color: var(--primary-hover); font-weight: 600;">
                   Open Internet Architecture Page
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -771,7 +786,7 @@ button:not(:disabled),[role="button"]{cursor:pointer}
         <div id="echo-storyboard" style="margin-top:32px">
           <h3 style="font-size:24px;margin-bottom:6px">🖼️ Storyboard &amp; Movie: ECHO</h3>
           <p style="opacity:.75;margin-bottom:16px">Visuals from the script for the 3-minute horror short “ECHO,” plus the full movie.</p>
-          <div id="echo-sb-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px"></div>
+          <div id="echo-sb-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 240px), 1fr));gap:14px"></div>
           <div style="margin-top:20px"><a href="#" onclick="return openMovie();" class="btn btn-primary">▶ Watch the 3-Minute Movie</a></div>
         </div>
 
@@ -980,7 +995,7 @@ document.getElementById('echo-sb-grid').innerHTML=h;})();
           </div>
 
           <!-- Why Users Should Never Share or Reuse Passwords Grid -->
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1.25rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.25rem; margin-top: 1.25rem;">
             <div style="background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: var(--radius-md); padding: 1.25rem;">
               <h4 style="color: #f87171; font-size: 1rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
                 <span>🚫</span> Why NEVER Share Passwords
@@ -1255,7 +1270,7 @@ document.getElementById('echo-sb-grid').innerHTML=h;})();
     var steps=ov.querySelector('#ma-steps'),i=0;
     (function next(){
       if(i<stages.length){var d=document.createElement('div');d.style.cssText='padding:8px 12px;margin:5px 0;border-left:3px solid #4ade80;background:rgba(74,222,128,.08);border-radius:4px';d.textContent=stages[i++]+' ✓';steps.appendChild(d);setTimeout(next,600);return}
-      var h='<h3 style="margin:22px 0 10px;font-size:20px">🖼️ Storyboard: featured movie “ECHO”</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">';
+      var h='<h3 style="margin:22px 0 10px;font-size:20px">🖼️ Storyboard: featured movie “ECHO”</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 260px), 1fr));gap:14px">';
       scenes.forEach(function(s,n){h+='<div style="border:1px solid #333;border-radius:12px;padding:12px;background:#0b0e12">'+art(n)+'<div style="margin-top:10px;font-weight:700;color:#4ade80">Scene '+(n+1)+' · '+s[0]+'</div><div style="font-size:12px;opacity:.6;margin:2px 0 6px">'+s[1]+'</div><div style="font-size:14px;line-height:1.5">'+s[2]+'</div><div style="margin-top:8px;font-size:13px;font-style:italic;opacity:.85">'+s[3]+'</div></div>'});
       h+='</div><div style="margin:24px 0 8px"><a href="#" onclick="return openMovie();" style="display:inline-block;padding:12px 20px;border-radius:10px;background:#4ade80;color:#000;font-weight:700;text-decoration:none">▶ Watch the full 3-minute movie</a> <button onclick="window.print()" style="padding:12px 20px;border-radius:10px;border:1px solid #888;background:#111;color:#fff;cursor:pointer;margin-left:8px">🖨️ Print / Save storyboard as PDF</button></div>';
       ov.querySelector('#ma-result').innerHTML=h;

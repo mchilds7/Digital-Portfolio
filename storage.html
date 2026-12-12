@@ -355,7 +355,7 @@ button:not(:disabled),[role="button"]{cursor:pointer}
     .badge-cloud { background: rgba(8, 80, 100, 0.85); color: #a5f3fc; border: 1px solid rgba(165, 243, 252, 0.3); }
     .pill-internal { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); }
     .pill-portable { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
-    .pill-cloud { background: rgba(6, 182, 212, 0.2); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.4); }
+    .pill-cloud { background: rgba(96, 165, 250, 0.2); color: var(--primary-hover); border: 1px solid rgba(96, 165, 250, 0.4); }
     .media-emoji { width: 100%; height: 100%; display: grid; place-items: center; font-size: 5rem; background: radial-gradient(circle at 50% 40%, #1e293b, #0b1220 75%); }
     .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.5rem; margin-top: 2rem; }
     .info-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.75rem; }
@@ -365,7 +365,7 @@ button:not(:disabled),[role="button"]{cursor:pointer}
     .info-tag { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.2rem 0.65rem; border-radius: 999px; margin-bottom: 0.75rem; }
     .tag-fast { background: rgba(16,185,129,.18); color: #34d399; border: 1px solid rgba(16,185,129,.4); }
     .tag-keep { background: rgba(59,130,246,.18); color: #60a5fa; border: 1px solid rgba(59,130,246,.4); }
-    .note-box { margin-top: 1.5rem; padding: 1rem 1.25rem; border-left: 4px solid #06b6d4; background: rgba(6,182,212,.08); border-radius: 8px; color: var(--text-secondary); }
+    .note-box { margin-top: 1.5rem; padding: 1rem 1.25rem; border-left: 4px solid var(--primary-hover); background: rgba(96, 165, 250,.08); border-radius: 8px; color: var(--text-secondary); }
   </style>
 </head>
 <body>
@@ -373,56 +373,91 @@ button:not(:disabled),[role="button"]{cursor:pointer}
   <!-- Global Navigation Header -->
   <header class="site-header" id="header">
     <div class="container nav-container">
-      <a href="index.html" class="brand-logo" title="Return to Main Portfolio">
+      <a href="index.html#hero" class="brand-logo" aria-label="Mekhi Childs Digital Portfolio, home">
         <span class="logo-symbol">&lt;/&gt;</span>
-        <span class="logo-text">Mekhi Digital Portfolio<span class="accent-dot">.</span></span>
+        <span class="logo-text">Mekhi Childs<span class="accent-dot">.</span></span>
       </a>
 
-      <nav class="desktop-nav" aria-label="Storage guide navigation">
+      <!-- Desktop navigation (identical on every page) -->
+      <nav class="desktop-nav" aria-label="Main Navigation">
         <ul class="nav-links">
-          <li><a href="index.html" class="back-nav-link">← Portfolio Home</a></li>
-          <li><a href="digital-citizenship.html" class="nav-link tab-highlight-dc">🌐 Digital Citizenship</a></li>
-          <li><a href="internet.html" class="nav-link tab-highlight-internet">⚡ The Internet</a></li>
-          <li><a href="software.html" class="nav-link">💻 Software</a></li>
-          <li><a href="hardware.html" class="nav-link tab-highlight-hardware">🔧 Hardware</a></li>
-          <li><a href="storage.html" class="nav-link is-current">💾 Storage</a></li>
-          <li><a href="security.html" class="nav-link tab-highlight-security">🛡️ Security</a></li>
-          <li><a href="io.html" class="nav-link">⌨️ I/O Devices</a></li>
-          <li><a href="#types" class="nav-link">Storage Types</a></li>
-          <li><a href="#primary-secondary" class="nav-link">RAM vs Storage</a></li>
-          <li><a href="#capacity" class="nav-link">Capacity</a></li>
-          <li><a href="#backup" class="nav-link">Backup & Care</a></li>
+          <li><a href="index.html" class="nav-link" data-nav="home">Home</a></li>
+          <li class="nav-dd" data-dd="portfolio">
+            <button type="button" class="nav-link nav-dd-btn" aria-haspopup="true" aria-expanded="false">Portfolio <span class="nav-caret" aria-hidden="true">▾</span></button>
+            <ul class="nav-menu" role="menu">
+              <li><a href="index.html#about" class="nav-menu-link">About Me</a></li>
+              <li><a href="index.html#education" class="nav-menu-link">Education</a></li>
+              <li><a href="index.html#skills" class="nav-menu-link">Skills</a></li>
+              <li><a href="index.html#projects" class="nav-menu-link">Projects</a></li>
+              <li><a href="index.html#ai" class="nav-menu-link">AI in College</a></li>
+              <li><a href="index.html#contact" class="nav-menu-link">Contact</a></li>
+              <li><a href="index.html#sitemap" class="nav-menu-link">Site Map</a></li>
+            </ul>
+          </li>
+          <li class="nav-dd" data-dd="topics">
+            <button type="button" class="nav-link nav-dd-btn" aria-haspopup="true" aria-expanded="false">Course Topics <span class="nav-caret" aria-hidden="true">▾</span></button>
+            <ul class="nav-menu" role="menu">
+              <li><a href="digital-citizenship.html" class="nav-menu-link">🌐 Digital Citizenship</a></li>
+              <li><a href="internet.html" class="nav-menu-link">⚡ The Internet</a></li>
+              <li><a href="software.html" class="nav-menu-link">💻 Software</a></li>
+              <li><a href="hardware.html" class="nav-menu-link">🔧 Hardware</a></li>
+              <li><a href="storage.html" class="nav-menu-link">💾 Storage</a></li>
+              <li><a href="security.html" class="nav-menu-link">🛡️ Security</a></li>
+              <li><a href="io.html" class="nav-menu-link">⌨️ Input &amp; Output Devices</a></li>
+            </ul>
+          </li>
+          <li><a href="index.html#ai-agent" class="nav-link" data-nav="movie">🎬 AI Movie Agent</a></li>
+          <li class="nav-dd" data-dd="onpage" hidden>
+            <button type="button" class="nav-link nav-dd-btn" aria-haspopup="true" aria-expanded="false">On This Page <span class="nav-caret" aria-hidden="true">▾</span></button>
+            <ul class="nav-menu" role="menu"></ul>
+          </li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <a href="index.html#projects" class="btn btn-secondary nav-cta">All Coursework</a>
-        <button type="button" id="menu-toggle" class="icon-btn mobile-only" aria-label="Open navigation menu">
+        <!-- Live date and time (updated by site-enhance.js) -->
+        <div class="nav-clock" title="Your current date and time">
+          <time class="clock-time" id="nav-time" datetime="">--:--:--</time>
+          <time class="clock-date" id="nav-date" datetime="">&nbsp;</time>
+        </div>
+        <a href="index.html#contact" class="btn btn-primary nav-cta">Get in Touch</a>
+        <button type="button" id="menu-toggle" class="icon-btn mobile-only" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
           <svg class="hamburger-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
           <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
     </div>
 
+    <!-- Mobile drawer -->
     <div id="mobile-menu" class="mobile-drawer">
+      <p class="drawer-heading">Menu</p>
       <ul class="mobile-nav-links">
-        <li><a href="index.html" class="mobile-nav-link font-bold text-primary">← Return to Main Portfolio</a></li>
-        <li><a href="digital-citizenship.html" class="mobile-nav-link text-primary font-bold">🌐 Digital Citizenship Webpage</a></li>
-        <li><a href="internet.html" class="mobile-nav-link font-bold" style="color: #06b6d4;">⚡ The Internet &amp; Protocols</a></li>
-        <li><a href="software.html" class="mobile-nav-link">💻 Software Guide</a></li>
-        <li><a href="hardware.html" class="mobile-nav-link font-bold" style="color: #fb7185;">🔧 Computer Hardware</a></li>
-        <li><a href="storage.html" class="mobile-nav-link font-bold" style="color: #fbbf24;">💾 Storage Devices</a></li>
-        <li><a href="security.html" class="mobile-nav-link font-bold" style="color: #10b981;">🛡️ Security Guide</a></li>
+        <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+        <li><a href="index.html#ai-agent" class="mobile-nav-link">🎬 AI Movie Agent</a></li>
+      </ul>
+      <p class="drawer-heading">Portfolio</p>
+      <ul class="mobile-nav-links">
+        <li><a href="index.html#about" class="mobile-nav-link">About Me</a></li>
+        <li><a href="index.html#education" class="mobile-nav-link">Education</a></li>
+        <li><a href="index.html#skills" class="mobile-nav-link">Skills</a></li>
+        <li><a href="index.html#projects" class="mobile-nav-link">Projects</a></li>
+        <li><a href="index.html#ai" class="mobile-nav-link">AI in College</a></li>
+        <li><a href="index.html#contact" class="mobile-nav-link">Contact</a></li>
+        <li><a href="index.html#sitemap" class="mobile-nav-link">Site Map</a></li>
+      </ul>
+      <p class="drawer-heading">Course Topics</p>
+      <ul class="mobile-nav-links">
+        <li><a href="digital-citizenship.html" class="mobile-nav-link">🌐 Digital Citizenship</a></li>
+        <li><a href="internet.html" class="mobile-nav-link">⚡ The Internet</a></li>
+        <li><a href="software.html" class="mobile-nav-link">💻 Software</a></li>
+        <li><a href="hardware.html" class="mobile-nav-link">🔧 Hardware</a></li>
+        <li><a href="storage.html" class="mobile-nav-link">💾 Storage</a></li>
+        <li><a href="security.html" class="mobile-nav-link">🛡️ Security</a></li>
         <li><a href="io.html" class="mobile-nav-link">⌨️ Input &amp; Output Devices</a></li>
-        <li><a href="#types" class="mobile-nav-link">🗄️ Storage Types</a></li>
-        <li><a href="#primary-secondary" class="mobile-nav-link">⚖️ RAM vs Storage</a></li>
-        <li><a href="#how-storage-works" class="mobile-nav-link">🔄 How Saving Works</a></li>
-        <li><a href="#capacity" class="mobile-nav-link">📏 Capacity Units</a></li>
-        <li><a href="#comparison" class="mobile-nav-link">📋 Comparison Table</a></li>
-        <li><a href="#backup" class="mobile-nav-link">🛟 Backup &amp; Care</a></li>
       </ul>
       <div class="mobile-drawer-footer">
-        <a href="index.html#contact" class="btn btn-primary w-full">Connect with Mekhi</a>
+        <p class="drawer-clock"><time id="drawer-datetime" datetime="">&nbsp;</time></p>
+        <a href="index.html#contact" class="btn btn-primary w-full">Let's Connect</a>
       </div>
     </div>
   </header>

@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
         navLinks.forEach(link => {
           if (link.getAttribute('href') === `#${id}`) {
             link.classList.add('active');
-          } else if (link.getAttribute('href').startsWith('#')) {
+          } else if ((link.getAttribute('href') || '').startsWith('#')) {
             link.classList.remove('active');
           }
         });
@@ -869,7 +869,7 @@ document.addEventListener('DOMContentLoaded', () => {
         personChatSend.disabled = true;
         if (personChatClear) personChatClear.disabled = true;
         personChatStatus.textContent = '● Your digital person is thinking...';
-        personChatStatus.style.color = '#06b6d4';
+        personChatStatus.style.color = '#60a5fa';
 
         const typingRow = document.createElement('div');
         typingRow.className = 'chat-msg-row bot-row';
@@ -940,7 +940,7 @@ document.addEventListener('DOMContentLoaded', () => {
       chatSendBtn.disabled = true;
       if (chatStatusText) {
         chatStatusText.textContent = '● NetBot is generating answer...';
-        chatStatusText.style.color = '#06b6d4';
+        chatStatusText.style.color = '#60a5fa';
       }
 
       showTypingIndicator();

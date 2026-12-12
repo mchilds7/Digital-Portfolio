@@ -141,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
         navLinks.forEach(link => {
           if (link.getAttribute('href') === `#${id}`) {
             link.classList.add('active');
-          } else if (link.getAttribute('href').startsWith('#')) {
+          } else if ((link.getAttribute('href') || '').startsWith('#')) {
             link.classList.remove('active');
           }
         });

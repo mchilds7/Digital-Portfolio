@@ -531,7 +531,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const audienceField = document.getElementById('movie-audience');
     const lengthField = document.getElementById('movie-length');
 
-    const runMovieAgentWorkflow = () => {
+    const runMovieAgentWorkflow = (shouldScroll = true) => {
       const topic = topicField.value.trim();
       const genre = genreField.value.trim();
       const audience = audienceField.value.trim();
@@ -539,7 +539,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       agentOutput.innerHTML = buildMovieAgentOutput(topic, genre, audience, length);
       agentOutput.style.display = 'block';
-      agentOutput.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (shouldScroll) {
+        agentOutput.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     };
 
     movieAgentForm.addEventListener('submit', (event) => {
@@ -553,7 +555,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    runMovieAgentWorkflow();
+    runMovieAgentWorkflow(false); // first run on page load must NOT scroll the page
   }
 
   // 7. Contact Form Handling
