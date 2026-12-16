@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Coursework projects from Introduction to Technology at Caldwell University: the digital portfolio system, software and hardware guides, communication, digital citizenship, the Internet, and security.">
+  <title>Projects | Mekhi Childs</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Scoped Enhancements for Input and Output Devices */
+    .device-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .device-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+      position: relative;
+    }
+
+    .device-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      border-color: rgba(59, 130, 246, 0.4);
+    }
+
+    .device-media-wrap {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+
+    .device-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .device-card:hover .device-img {
+      transform: scale(1.05);
+    }
+
+    .category-floating-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      z-index: 2;
+    }
+
+    .badge-input {
+      background: rgba(30, 58, 138, 0.85);
+      color: #93c5fd;
+      border: 1px solid rgba(147, 197, 253, 0.3);
+    }
+
+    .badge-output {
+      background: rgba(88, 28, 135, 0.85);
+      color: #e9d5ff;
+      border: 1px solid rgba(233, 213, 255, 0.3);
+    }
+
+    .device-body {
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .device-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+
+    .device-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .device-icon-bubble {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+      background: var(--primary-light);
+      font-size: 1.15rem;
+    }
+
+    .device-summary {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+
+    .device-specs-box {
+      background: rgba(11, 15, 25, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      margin-top: auto;
+    }
+
+    .spec-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .spec-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .spec-label {
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+    }
+
+    .spec-value {
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Filter Controls */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.65rem 1.5rem;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 0.9rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .filter-btn:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+      border-color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 15px var(--primary-glow);
+    }
+
+    /* Architecture Flowchart Diagram */
+    .workflow-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 1.25rem;
+      position: relative;
+      margin-top: 2rem;
+    }
+
+    .workflow-step {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      transition: transform var(--transition-fast);
+    }
+
+    .workflow-step:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .workflow-step-num {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .workflow-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .workflow-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .workflow-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 0;
+    }
+
+    /* Comparison Table */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      margin-top: 2rem;
+    }
+
+    .io-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .io-table th {
+      background: rgba(17, 24, 39, 0.9);
+      color: var(--text-primary);
+      padding: 1rem 1.25rem;
+      font-weight: 700;
+      border-bottom: 2px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    .io-table td {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      vertical-align: middle;
+    }
+
+    .io-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .io-table tr:hover td {
+      background: rgba(59, 130, 246, 0.05);
+    }
+
+    .device-table-name {
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .table-pill {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .pill-input {
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+    }
+
+    .pill-output {
+      background: rgba(168, 85, 247, 0.2);
+      color: #c084fc;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+    }
+  </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🎓%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b0e14">
+<style id="site-polish">
+/* Site polish: smoother, more accessible, tidier */
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-wrap:break-word}
+img,svg,video,iframe{max-width:100%;height:auto}
+pre,code{white-space:pre-wrap;word-break:break-word}
+table{max-width:100%}
+::selection{background:rgba(168,85,247,.45);color:#fff}
+:focus-visible{outline:2px solid #a78bfa;outline-offset:3px;border-radius:4px}
+a,button{-webkit-tap-highlight-color:transparent}
+button:not(:disabled),[role="button"]{cursor:pointer}
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:100001;padding:10px 16px;background:#a855f7;color:#fff;border-radius:8px;font-weight:700;text-decoration:none}
+.skip-link:focus{left:8px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media print{.skip-link{display:none}}
+</style>
+<link rel="stylesheet" href="site-enhance.css">
+<script src="site-enhance.js" defer></script>
+
+  <style>
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+    .info-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.75rem; }
+    .info-card h3 { margin-bottom: 0.5rem; }
+    .info-card ul { padding-left: 1.2rem; color: var(--text-secondary); }
+    .info-card li { margin-bottom: 0.4rem; }
+    .info-tag { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.2rem 0.65rem; border-radius: 999px; margin-bottom: 0.75rem; background: rgba(168,85,247,.18); color: #c084fc; border: 1px solid rgba(168,85,247,.4); }
+    .proj-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+    .proj-head .proj-icon { font-size: 2.4rem; }
+    .proj-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+    .summary-link { color: var(--accent); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#hero">Skip to main content</a>
+  <header class="site-header" id="header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" title="Return to Main Portfolio">
+        <span class="logo-symbol">&lt;/&gt;</span>
+        <span class="logo-text">Mekhi Digital Portfolio<span class="accent-dot">.</span></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Projects navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="back-nav-link">← Portfolio Home</a></li>
+          <li><a href="digital-citizenship.html" class="nav-link tab-highlight-dc">🌐 Digital Citizenship</a></li>
+          <li><a href="internet.html" class="nav-link tab-highlight-internet">⚡ The Internet</a></li>
+          <li><a href="software.html" class="nav-link">💻 Software</a></li>
+          <li><a href="hardware.html" class="nav-link tab-highlight-hardware">🔧 Hardware</a></li>
+          <li><a href="storage.html" class="nav-link">💾 Storage</a></li>
+          <li><a href="security.html" class="nav-link tab-highlight-security">🛡️ Security</a></li>
+          <li><a href="io.html" class="nav-link">⌨️ I/O Devices</a></li>
+          <li><a href="#hub" class="nav-link">Project Hub</a></li>
+          <li><a href="#summary" class="nav-link">Summary</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="index.html#contact" class="btn btn-secondary nav-cta">Contact</a>
+        <button type="button" id="menu-toggle" class="icon-btn mobile-only" aria-label="Open navigation menu">
+          <svg class="hamburger-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-drawer">
+      <ul class="mobile-nav-links">
+        <li><a href="index.html" class="mobile-nav-link font-bold text-primary">← Return to Main Portfolio</a></li>
+        <li><a href="digital-citizenship.html" class="mobile-nav-link text-primary font-bold">🌐 Digital Citizenship Webpage</a></li>
+        <li><a href="internet.html" class="mobile-nav-link font-bold" style="color: #06b6d4;">⚡ The Internet &amp; Protocols</a></li>
+        <li><a href="software.html" class="mobile-nav-link">💻 Software Guide</a></li>
+        <li><a href="hardware.html" class="mobile-nav-link font-bold" style="color: #fb7185;">🔧 Computer Hardware</a></li>
+        <li><a href="storage.html" class="mobile-nav-link font-bold" style="color: #fbbf24;">💾 Storage Devices</a></li>
+        <li><a href="security.html" class="mobile-nav-link font-bold" style="color: #10b981;">🛡️ Security Guide</a></li>
+        <li><a href="io.html" class="mobile-nav-link">⌨️ Input &amp; Output Devices</a></li>
+        <li><a href="#hub" class="mobile-nav-link">📁 Project Hub</a></li>
+        <li><a href="#summary" class="mobile-nav-link">📋 Summary Table</a></li>
+      </ul>
+      <div class="mobile-drawer-footer"><a href="index.html#contact" class="btn btn-primary w-full">Connect with Mekhi</a></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="section hero-section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Academic &amp; Practical Work</p>
+          <h1 class="section-title">Projects</h1>
+          <div class="section-divider"></div>
+          <p class="section-desc">
+            Everything I built for <strong>Introduction to Technology</strong> at <strong>Caldwell University</strong>, in one place. Start with the project hub for a quick look at each project, then scroll to the details for what each one covers and what I practiced.
+          </p>
+        </div>
+        <div class="hero-cta-group" style="justify-content: center;">
+          <a href="#hub" class="btn btn-primary">Project Hub ↓</a>
+          <a href="#proj-portfolio" class="btn btn-secondary">Project Details</a>
+          <a href="#summary" class="btn btn-secondary">Summary Table</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="hub" class="section bg-alt">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">At a Glance</p>
+          <h2 class="section-title">Project Hub</h2>
+          <div class="section-divider"></div>
+          <p class="section-desc">Six projects, each with its own page or write-up. Click “Project details” to jump to the full description, or open the page directly.</p>
+        </div>
+        <div class="projects-grid">
+          <div class="project-card card">
+            <div class="project-banner gradient-banner-1"><div class="banner-badge">Current Course Project</div><span class="project-icon-badge">💻</span></div>
+            <div class="project-body">
+              <div class="project-tags"><span class="tag">Intro to Technology</span><span class="tag">Web Development</span><span class="tag">Site Map</span></div>
+              <h3 class="project-title">Digital Portfolio System</h3>
+              <p class="project-desc">This website. A responsive portfolio built with semantic HTML5, CSS custom properties, an interactive site map, a permanent dark mode, hover menus, and pages for each course topic.</p>
+              <div class="project-footer"><a href="#proj-portfolio" class="project-link">Project details →</a><a href="index.html" class="project-link">Open portfolio home →</a></div>
+            </div>
+          </div>
+
+          <div class="project-card card">
+            <div class="project-banner gradient-banner-2"><div class="banner-badge">Course Research</div><span class="project-icon-badge">🖥️</span></div>
+            <div class="project-body">
+              <div class="project-tags"><span class="tag">Computer Knowledge</span><span class="tag">Digital Literacy</span></div>
+              <h3 class="project-title">Software, Hardware, Storage &amp; I/O</h3>
+              <p class="project-desc">Course research on everyday productivity software, cloud tools, the core parts of a computer, storage devices, and input and output devices that support academic success.</p>
+              <div class="project-footer"><a href="#proj-systems" class="project-link">Project details →</a><a href="software.html" class="project-link">Software →</a><a href="hardware.html" class="project-link">Hardware →</a><a href="storage.html" class="project-link">Storage →</a><a href="io.html" class="project-link">I/O Devices →</a></div>
+            </div>
+          </div>
+
+          <div class="project-card card">
+            <div class="project-banner gradient-banner-3"><div class="banner-badge">Academic Project</div><span class="project-icon-badge">🗣️</span></div>
+            <div class="project-body">
+              <div class="project-tags"><span class="tag">Communication</span><span class="tag">Interpersonal Skills</span></div>
+              <h3 class="project-title">Effective Communication &amp; Interpersonal Dialogue</h3>
+              <p class="project-desc">Exploration of communication fundamentals: active listening, clear verbal delivery, writing clear emails, and resolving misunderstandings respectfully.</p>
+              <div class="project-footer"><a href="#proj-communication" class="project-link">Project details →</a><a href="index.html#contact" class="project-link">Contact me →</a></div>
+            </div>
+          </div>
+
+          <div class="project-card card">
+            <div class="project-banner " style="background: linear-gradient(135deg, #0284c7 0%, #6366f1 100%);"><div class="banner-badge">Interactive Webpage</div><span class="project-icon-badge">🌐</span></div>
+            <div class="project-body">
+              <div class="project-tags"><span class="tag">Digital Citizenship</span><span class="tag">Cyber Law</span><span class="tag">AI Ethics</span></div>
+              <h3 class="project-title">Digital Citizenship: Ethics, Law &amp; Responsibility</h3>
+              <p class="project-desc">An interactive web resource on digital citizenship, online privacy, digital law, the 9 Core Elements, the REP Framework, and a self-assessment quiz.</p>
+              <div class="project-footer"><a href="#proj-citizenship" class="project-link">Project details →</a><a href="digital-citizenship.html" class="project-link">Open the page →</a></div>
+            </div>
+          </div>
+
+          <div class="project-card card">
+            <div class="project-banner " style="background: linear-gradient(135deg, #0f766e 0%, #06b6d4 100%);"><div class="banner-badge">Interactive Webpage</div><span class="project-icon-badge">⚡</span></div>
+            <div class="project-body">
+              <div class="project-tags"><span class="tag">Internet Tech</span><span class="tag">AI Chatbot</span><span class="tag">TCP/IP &amp; DNS</span></div>
+              <h3 class="project-title">The Internet: Architecture &amp; Protocols</h3>
+              <p class="project-desc">Part 1 explains how the Internet works. Part 2 is an AI chatbot (NetBot AI). Part 3 is a personalized AI digital person. Also includes the TCP/IP stack, DNS, and a packet simulator.</p>
+              <div class="project-footer"><a href="#proj-internet" class="project-link">Project details →</a><a href="internet.html" class="project-link">Open the page →</a></div>
+            </div>
+          </div>
+
+          <div class="project-card card">
+            <div class="project-banner " style="background: linear-gradient(135deg, #047857 0%, #10b981 100%);"><div class="banner-badge">Interactive Webpage</div><span class="project-icon-badge">🛡️</span></div>
+            <div class="project-body">
+              <div class="project-tags"><span class="tag">Security</span><span class="tag">Privacy</span><span class="tag">Password Safety</span></div>
+              <h3 class="project-title">Security &amp; Safe Online Habits</h3>
+              <p class="project-desc">A guide to passwords and two-factor authentication, phishing, malware, privacy, and checking AI answers, with a live password strength checker.</p>
+              <div class="project-footer"><a href="#proj-security" class="project-link">Project details →</a><a href="security.html" class="project-link">Open the page →</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proj-portfolio" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Current Course Project</p>
+          <div class="proj-head" style="justify-content:center"><span class="proj-icon">💻</span><h2 class="section-title" style="margin:0">Digital Portfolio System</h2></div>
+          <div class="section-divider"></div>
+          <p class="section-desc">The portfolio you are viewing is itself a course project for Introduction to Technology at Caldwell University. It brings every other project together in one connected website.</p>
+        </div>
+        <div class="two-col">
+          <div class="info-card"><span class="info-tag">What it covers</span><ul><li>A home page with About, Education, Skills, Contact, and an interactive site map</li><li>Separate pages for each course topic, linked from a shared top menu</li><li>Hover menus that show what is inside each section</li><li>Two AI chat assistants on the Internet page</li></ul></div>
+          <div class="info-card"><span class="info-tag">What I practiced</span><ul><li>Writing semantic HTML5 and organizing a multi-page site</li><li>Styling with CSS custom properties and a consistent dark theme</li><li>Making pages that work on phones and computers</li><li>Publishing a website online with GitHub Pages</li></ul></div>
+        </div>
+        <div class="proj-links"><a href="index.html" class="btn btn-primary">Portfolio Home</a><a href="index.html#sitemap" class="btn btn-secondary">View the Site Map</a></div>
+      </div>
+    </section>
+
+    <section id="proj-systems" class="section bg-alt">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Computer Systems Research</p>
+          <div class="proj-head" style="justify-content:center"><span class="proj-icon">🖥️</span><h2 class="section-title" style="margin:0">Software, Hardware, Storage &amp; I/O</h2></div>
+          <div class="section-divider"></div>
+          <p class="section-desc">This group of pages explains what is inside everyday computers and the software that runs on them, with guides on four connected topics.</p>
+        </div>
+        <div class="two-col">
+          <div class="info-card"><span class="info-tag">What it covers</span><ul><li><strong>Software:</strong> types of software, five apps I use, and cloud collaboration</li><li><strong>Hardware:</strong> the eight core parts of a computer and how they work together</li><li><strong>Storage:</strong> HDDs, SSDs, flash drives, cloud storage, and backup habits</li><li><strong>I/O Devices:</strong> input and output devices and how data flows between them</li></ul></div>
+          <div class="info-card"><span class="info-tag">What I practiced</span><ul><li>Explaining technical ideas in plain language</li><li>Comparing options in side-by-side tables</li><li>Finding and organizing reliable information</li><li>Choosing tools that support group work and school</li></ul></div>
+        </div>
+        <div class="proj-links"><a href="software.html" class="btn btn-primary">Software Guide</a><a href="hardware.html" class="btn btn-secondary">Computer Hardware</a><a href="storage.html" class="btn btn-secondary">Storage Devices</a><a href="io.html" class="btn btn-secondary">Input &amp; Output Devices</a></div>
+      </div>
+    </section>
+
+    <section id="proj-communication" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Academic Project</p>
+          <div class="proj-head" style="justify-content:center"><span class="proj-icon">🗣️</span><h2 class="section-title" style="margin:0">Effective Communication &amp; Interpersonal Dialogue</h2></div>
+          <div class="section-divider"></div>
+          <p class="section-desc">Good communication matters in school and in everyday life. This project looked at how people understand each other and how to avoid or fix misunderstandings.</p>
+        </div>
+        <div class="two-col">
+          <div class="info-card"><span class="info-tag">What it covers</span><ul><li>Active listening: paying attention and checking you understood</li><li>Clear verbal delivery: speaking so others can follow</li><li>Writing clear emails: a clear subject, a short message, and a respectful tone</li><li>Resolving misunderstandings respectfully</li></ul></div>
+          <div class="info-card"><span class="info-tag">What I practiced</span><ul><li>Listening before responding</li><li>Organizing ideas before speaking or writing</li><li>Writing messages that are polite and easy to act on</li><li>Working with classmates on group tasks</li></ul></div>
+        </div>
+        <div class="proj-links"><a href="index.html#contact" class="btn btn-primary">Contact Me</a></div>
+      </div>
+    </section>
+
+    <section id="proj-citizenship" class="section bg-alt">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Interactive Webpage</p>
+          <div class="proj-head" style="justify-content:center"><span class="proj-icon">🌐</span><h2 class="section-title" style="margin:0">Digital Citizenship: Ethics, Law &amp; Responsibility</h2></div>
+          <div class="section-divider"></div>
+          <p class="section-desc">A full interactive page about being a responsible member of online communities, including how to use technology and AI ethically.</p>
+        </div>
+        <div class="two-col">
+          <div class="info-card"><span class="info-tag">What it covers</span><ul><li>Essential questions and the REP Framework (Respect, Educate, Protect)</li><li>The 9 Core Elements of digital citizenship</li><li>Digital law, privacy, and online safety</li><li>Ethics of using generative AI</li><li>A self-assessment quiz and a personal action plan</li></ul></div>
+          <div class="info-card"><span class="info-tag">What I practiced</span><ul><li>Thinking about how online actions affect other people</li><li>Understanding why privacy and copyright matter</li><li>Using AI tools honestly and checking their answers</li><li>Setting habits for safer, kinder online behavior</li></ul></div>
+        </div>
+        <div class="proj-links"><a href="digital-citizenship.html" class="btn btn-primary">Open Digital Citizenship</a><a href="security.html" class="btn btn-secondary">Related: Security Guide</a></div>
+      </div>
+    </section>
+
+    <section id="proj-internet" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Interactive Webpage</p>
+          <div class="proj-head" style="justify-content:center"><span class="proj-icon">⚡</span><h2 class="section-title" style="margin:0">The Internet: Architecture &amp; Protocols</h2></div>
+          <div class="section-divider"></div>
+          <p class="section-desc">This page explains how the Internet works and includes two AI features you can interact with.</p>
+        </div>
+        <div class="two-col">
+          <div class="info-card"><span class="info-tag">What it covers</span><ul><li><strong>Part 1:</strong> how the Internet works, ISPs, web browsers, and search engines</li><li><strong>Part 2:</strong> NetBot AI, a chatbot you can talk to about tech and other topics</li><li><strong>Part 3:</strong> a personalized AI digital person you can chat with</li><li>The TCP/IP stack, DNS, web evolution, a packet simulator, a quiz, and a safety checklist</li></ul></div>
+          <div class="info-card"><span class="info-tag">What I practiced</span><ul><li>Explaining how data travels from one device to another</li><li>Building and testing an interactive chatbot</li><li>Reading diagrams and turning them into clear explanations</li><li>Testing my knowledge with a quiz</li></ul></div>
+        </div>
+        <div class="proj-links"><a href="internet.html" class="btn btn-primary">Open The Internet</a><a href="internet.html#part2" class="btn btn-secondary">Try the AI Chatbot</a><a href="internet.html#part3" class="btn btn-secondary">Try the Digital Person</a></div>
+      </div>
+    </section>
+
+    <section id="proj-security" class="section bg-alt">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Interactive Webpage</p>
+          <div class="proj-head" style="justify-content:center"><span class="proj-icon">🛡️</span><h2 class="section-title" style="margin:0">Security &amp; Safe Online Habits</h2></div>
+          <div class="section-divider"></div>
+          <p class="section-desc">A practical guide to staying safe online, written for students.</p>
+        </div>
+        <div class="two-col">
+          <div class="info-card"><span class="info-tag">What it covers</span><ul><li>Strong passwords and two-factor authentication</li><li>A live password strength checker (Password Lab)</li><li>Spotting phishing messages and avoiding malware</li><li>Protecting privacy and checking AI answers before trusting them</li></ul></div>
+          <div class="info-card"><span class="info-tag">What I practiced</span><ul><li>Recognizing common online scams</li><li>Choosing strong, unique passwords</li><li>Turning security ideas into simple habits</li><li>Explaining risks without technical jargon</li></ul></div>
+        </div>
+        <div class="proj-links"><a href="security.html" class="btn btn-primary">Open the Security Guide</a></div>
+      </div>
+    </section>
+
+    <section id="summary" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Quick Reference</p>
+          <h2 class="section-title">Summary Table</h2>
+          <div class="section-divider"></div>
+        </div>
+        <div class="table-responsive">
+          <table class="io-table" aria-label="Projects summary table">
+            <thead><tr><th>Project</th><th>Topic</th><th>Format</th><th>Open</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Digital Portfolio System</strong></td><td>Web design basics</td><td>Multi-page website</td><td><a class="summary-link" href="index.html">Portfolio Home</a></td></tr>
+              <tr><td><strong>Software, Hardware, Storage &amp; I/O</strong></td><td>Computer systems</td><td>4 guide pages</td><td><a class="summary-link" href="hardware.html">Hardware</a> · <a class="summary-link" href="software.html">Software</a> · <a class="summary-link" href="storage.html">Storage</a> · <a class="summary-link" href="io.html">I/O</a></td></tr>
+              <tr><td><strong>Effective Communication</strong></td><td>Communication skills</td><td>Project write-up</td><td><a class="summary-link" href="#proj-communication">Details</a></td></tr>
+              <tr><td><strong>Digital Citizenship</strong></td><td>Ethics, law, AI</td><td>Interactive page + quiz</td><td><a class="summary-link" href="digital-citizenship.html">Open</a></td></tr>
+              <tr><td><strong>The Internet</strong></td><td>Networking, AI chatbots</td><td>Interactive page + 2 chatbots</td><td><a class="summary-link" href="internet.html">Open</a></td></tr>
+              <tr><td><strong>Security &amp; Safe Habits</strong></td><td>Cybersecurity basics</td><td>Interactive page + password lab</td><td><a class="summary-link" href="security.html">Open</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <span class="logo-symbol">&lt;/&gt;</span>
+        <span class="logo-text">Mekhi Digital Portfolio<span class="accent-dot">.</span></span>
+      </div>
+      <div class="footer-sitemap-links">
+        <a href="index.html">Portfolio Home</a> •
+        <a href="projects.html">Projects</a> •
+        <a href="digital-citizenship.html">Digital Citizenship</a> •
+        <a href="internet.html">The Internet</a> •
+        <a href="software.html">Software Guide</a> •
+        <a href="hardware.html">Computer Hardware</a> •
+        <a href="storage.html">Storage Devices</a> •
+        <a href="security.html">Security Guide</a> •
+        <a href="io.html">Input &amp; Output Devices</a>
+      </div>
+      <p class="copyright">© 2026 Mekhi Childs. Introduction to Technology, Caldwell University.</p>
+      <div class="footer-actions"><a href="#hero" class="back-to-top" title="Back to top">Back to top ↑</a></div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

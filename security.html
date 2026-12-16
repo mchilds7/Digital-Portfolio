@@ -35,91 +35,62 @@ button:not(:disabled),[role="button"]{cursor:pointer}
   <!-- Site Header & Navigation -->
   <header class="site-header" id="header">
     <div class="container nav-container">
-      <a href="index.html#hero" class="brand-logo" aria-label="Mekhi Childs Digital Portfolio, home">
+      <a href="index.html" class="brand-logo" title="Return to Main Portfolio">
         <span class="logo-symbol">&lt;/&gt;</span>
-        <span class="logo-text">Mekhi Childs<span class="accent-dot">.</span></span>
+        <span class="logo-text">Mekhi Digital Portfolio<span class="accent-dot">.</span></span>
       </a>
 
-      <!-- Desktop navigation (identical on every page) -->
-      <nav class="desktop-nav" aria-label="Main Navigation">
+      <!-- Desktop Tab Bar Navigation -->
+      <nav class="desktop-nav" aria-label="Cybersecurity guide navigation">
         <ul class="nav-links">
-          <li><a href="index.html" class="nav-link" data-nav="home">Home</a></li>
-          <li class="nav-dd" data-dd="portfolio">
-            <button type="button" class="nav-link nav-dd-btn" aria-haspopup="true" aria-expanded="false">Portfolio <span class="nav-caret" aria-hidden="true">▾</span></button>
-            <ul class="nav-menu" role="menu">
-              <li><a href="index.html#about" class="nav-menu-link">About Me</a></li>
-              <li><a href="index.html#education" class="nav-menu-link">Education</a></li>
-              <li><a href="index.html#skills" class="nav-menu-link">Skills</a></li>
-              <li><a href="index.html#projects" class="nav-menu-link">Projects</a></li>
-              <li><a href="index.html#ai" class="nav-menu-link">AI in College</a></li>
-              <li><a href="index.html#contact" class="nav-menu-link">Contact</a></li>
-              <li><a href="index.html#sitemap" class="nav-menu-link">Site Map</a></li>
-            </ul>
-          </li>
-          <li class="nav-dd" data-dd="topics">
-            <button type="button" class="nav-link nav-dd-btn" aria-haspopup="true" aria-expanded="false">Course Topics <span class="nav-caret" aria-hidden="true">▾</span></button>
-            <ul class="nav-menu" role="menu">
-              <li><a href="digital-citizenship.html" class="nav-menu-link">🌐 Digital Citizenship</a></li>
-              <li><a href="internet.html" class="nav-menu-link">⚡ The Internet</a></li>
-              <li><a href="software.html" class="nav-menu-link">💻 Software</a></li>
-              <li><a href="hardware.html" class="nav-menu-link">🔧 Hardware</a></li>
-              <li><a href="storage.html" class="nav-menu-link">💾 Storage</a></li>
-              <li><a href="security.html" class="nav-menu-link">🛡️ Security</a></li>
-              <li><a href="io.html" class="nav-menu-link">⌨️ Input &amp; Output Devices</a></li>
-            </ul>
-          </li>
-          <li><a href="index.html#ai-agent" class="nav-link" data-nav="movie">🎬 AI Movie Agent</a></li>
-          <li class="nav-dd" data-dd="onpage" hidden>
-            <button type="button" class="nav-link nav-dd-btn" aria-haspopup="true" aria-expanded="false">On This Page <span class="nav-caret" aria-hidden="true">▾</span></button>
-            <ul class="nav-menu" role="menu"></ul>
-          </li>
+          <li><a href="index.html" class="back-nav-link">← Portfolio Home</a></li>
+          <li><a href="projects.html" class="nav-link">📁 Projects</a></li>
+          <li><a href="hardware.html" class="nav-link tab-highlight-hardware">🔧 Hardware</a></li>
+          <li><a href="storage.html" class="nav-link">💾 Storage</a></li>
+          <li><a href="io.html" class="nav-link tab-highlight-io">⌨️ I/O Devices</a></li>
+          <li><a href="#passwords" class="nav-link">Strong Passwords</a></li>
+          <li><a href="#phishing" class="nav-link">Phishing Attacks</a></li>
+          <li><a href="#malware" class="nav-link">Malware</a></li>
+          <li><a href="#privacy" class="nav-link">Online Privacy</a></li>
+          <li><a href="#ai-ethics" class="nav-link">AI Ethics</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <!-- Live date and time (updated by site-enhance.js) -->
-        <div class="nav-clock" title="Your current date and time">
-          <time class="clock-time" id="nav-time" datetime="">--:--:--</time>
-          <time class="clock-date" id="nav-date" datetime="">&nbsp;</time>
-        </div>
-        <a href="index.html#contact" class="btn btn-primary nav-cta">Get in Touch</a>
-        <button type="button" id="menu-toggle" class="icon-btn mobile-only" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
-          <svg class="hamburger-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-          <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <a href="projects.html" class="btn btn-secondary nav-cta">All Coursework</a>
+        <button type="button" id="menu-toggle" class="icon-btn mobile-only" aria-label="Open navigation menu">
+          <svg class="hamburger-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile drawer -->
+    <!-- Mobile Drawer Navigation -->
     <div id="mobile-menu" class="mobile-drawer">
-      <p class="drawer-heading">Menu</p>
       <ul class="mobile-nav-links">
-        <li><a href="index.html" class="mobile-nav-link">Home</a></li>
-        <li><a href="index.html#ai-agent" class="mobile-nav-link">🎬 AI Movie Agent</a></li>
-      </ul>
-      <p class="drawer-heading">Portfolio</p>
-      <ul class="mobile-nav-links">
-        <li><a href="index.html#about" class="mobile-nav-link">About Me</a></li>
-        <li><a href="index.html#education" class="mobile-nav-link">Education</a></li>
-        <li><a href="index.html#skills" class="mobile-nav-link">Skills</a></li>
-        <li><a href="index.html#projects" class="mobile-nav-link">Projects</a></li>
-        <li><a href="index.html#ai" class="mobile-nav-link">AI in College</a></li>
-        <li><a href="index.html#contact" class="mobile-nav-link">Contact</a></li>
-        <li><a href="index.html#sitemap" class="mobile-nav-link">Site Map</a></li>
-      </ul>
-      <p class="drawer-heading">Course Topics</p>
-      <ul class="mobile-nav-links">
-        <li><a href="digital-citizenship.html" class="mobile-nav-link">🌐 Digital Citizenship</a></li>
-        <li><a href="internet.html" class="mobile-nav-link">⚡ The Internet</a></li>
-        <li><a href="software.html" class="mobile-nav-link">💻 Software</a></li>
-        <li><a href="hardware.html" class="mobile-nav-link">🔧 Hardware</a></li>
-        <li><a href="storage.html" class="mobile-nav-link">💾 Storage</a></li>
-        <li><a href="security.html" class="mobile-nav-link">🛡️ Security</a></li>
-        <li><a href="io.html" class="mobile-nav-link">⌨️ Input &amp; Output Devices</a></li>
+        <li><a href="index.html" class="mobile-nav-link font-bold text-primary">← Return to Main Portfolio</a></li>
+        <li><a href="projects.html" class="mobile-nav-link font-bold" style="color: #c084fc;">📁 Projects</a></li>
+        <li><a href="hardware.html" class="mobile-nav-link font-bold" style="color: #fb7185;">🔧 Computer Hardware</a></li>
+        <li><a href="storage.html" class="mobile-nav-link font-bold" style="color: #fbbf24;">💾 Storage Devices</a></li>
+        <li><a href="io.html" class="mobile-nav-link font-bold" style="color: #f59e0b;">⌨️ Input &amp; Output Devices</a></li>
+        <li><a href="#passwords" class="mobile-nav-link font-bold" style="color: #10b981;">🔑 Strong Passwords &amp; MFA</a></li>
+        <li><a href="#phishing" class="mobile-nav-link font-bold" style="color: #ef4444;">🎣 Phishing Attacks &amp; Defense</a></li>
+        <li><a href="#malware" class="mobile-nav-link font-bold" style="color: #3b82f6;">🦠 Malware Types &amp; Prevention</a></li>
+        <li><a href="#privacy" class="mobile-nav-link font-bold" style="color: #a855f7;">🛡️ Online Privacy &amp; Safe Browsing</a></li>
+        <li><a href="#ai-ethics" class="mobile-nav-link font-bold" style="color: #f59e0b;">🤖 AI Ethics &amp; Verification</a></li>
+        <li><a href="digital-citizenship.html" class="mobile-nav-link">🌐 Digital Citizenship Guide</a></li>
+        <li><a href="internet.html" class="mobile-nav-link">⚡ The Internet &amp; Protocols</a></li>
+        <li><a href="software.html" class="mobile-nav-link">💻 Software Applications</a></li>
       </ul>
       <div class="mobile-drawer-footer">
-        <p class="drawer-clock"><time id="drawer-datetime" datetime="">&nbsp;</time></p>
-        <a href="index.html#contact" class="btn btn-primary w-full">Let's Connect</a>
+        <a href="index.html#contact" class="btn btn-primary w-full">Connect with Mekhi</a>
       </div>
     </div>
   </header>
@@ -246,7 +217,7 @@ button:not(:disabled),[role="button"]{cursor:pointer}
             <div class="qa-takeaway">
               Humans cannot memorize dozens of 16-character random passwords, and single passwords can be stolen. Password managers and multi-factor authentication solve both problems through technological automation and defense-in-depth.
             </div>
-            <div class="qa-answer-text" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.5rem; margin-top: 1rem;">
+            <div class="qa-answer-text" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
               <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.25rem;">
                 <h4 style="color: #c084fc; font-size: 1.1rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
                   <span>🗄️</span> Password Managers
@@ -288,7 +259,7 @@ button:not(:disabled),[role="button"]{cursor:pointer}
             <div class="qa-takeaway" style="border-left: 3px solid #ef4444; background: rgba(239, 68, 68, 0.08);">
               Credentials establish legal identity, accountability, and system boundaries. Sharing passwords destroys personal accountability, while reusing weak passwords creates systemic vulnerabilities that automated dark-web bots exploit in seconds.
             </div>
-            <div class="qa-answer-text" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.5rem; margin-top: 1rem;">
+            <div class="qa-answer-text" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
               <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.25rem;">
                 <h4 style="color: #f87171; font-size: 1.1rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
                   <span>👥</span> The Dangers of Sharing Passwords
@@ -477,7 +448,7 @@ button:not(:disabled),[role="button"]{cursor:pointer}
             <div class="qa-takeaway">
               Adopting a zero-trust mindset and following a structured verification protocol eliminates virtually all social engineering risks.
             </div>
-            <div class="qa-answer-text" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1.25rem; margin-top: 1rem;">
+            <div class="qa-answer-text" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-top: 1rem;">
               <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.25rem;">
                 <h4 style="color: #60a5fa; font-size: 1rem; margin-bottom: 0.5rem;">🔍 1. Inspect Header Domains</h4>
                 <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">Never rely on the sender's display name. Look at the exact email address after the <code>@</code> symbol. Legitimate Caldwell communications only come from <code>@caldwell.edu</code>, never <code>@caldwell-support.org</code> or <code>@gmail.com</code>.</p>
@@ -506,7 +477,7 @@ button:not(:disabled),[role="button"]{cursor:pointer}
             <p class="section-desc">Examine three common phishing lures below to see how cybercriminals structure deceptive communications, and identify the red flags that expose them.</p>
           </div>
 
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.5rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
             <!-- Example 1: Suspicious IT Account Expiration Email -->
             <div class="card" style="padding: 1.5rem; border-color: rgba(239, 68, 68, 0.35); background: #0c1322;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
@@ -659,7 +630,7 @@ button:not(:disabled),[role="button"]{cursor:pointer}
             <div class="qa-takeaway">
               Layered technical controls and disciplined computer habits prevent malware from finding an entry point onto personal and academic devices.
             </div>
-            <div class="qa-answer-text" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1.25rem; margin-top: 1rem;">
+            <div class="qa-answer-text" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-top: 1rem;">
               <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.25rem;">
                 <h4 style="color: #34d399; font-size: 1rem; margin-bottom: 0.5rem;">🔄 Automatic Security Updates</h4>
                 <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">Enable automatic updates on macOS, Windows, iOS, Android, and web browsers. Over 80% of successful malware infections exploit known vulnerabilities for which security patches have already been released.</p>
@@ -756,7 +727,7 @@ button:not(:disabled),[role="button"]{cursor:pointer}
             <div class="qa-takeaway">
               Social networks are designed to encourage oversharing. Implementing strict profile controls and conscious sharing habits prevents personal information leakage.
             </div>
-            <div class="qa-answer-text" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1.25rem; margin-top: 1rem;">
+            <div class="qa-answer-text" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-top: 1rem;">
               <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.25rem;">
                 <h4 style="color: #34d399; font-size: 1rem; margin-bottom: 0.5rem;">🔒 1. Set Accounts to Private</h4>
                 <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">Default social media profiles are public to the entire internet. Change profile settings to private/friends-only so only people you explicitly approve can view your posts, photos, and followers list.</p>
@@ -864,6 +835,7 @@ button:not(:disabled),[role="button"]{cursor:pointer}
       </div>
       <div class="footer-sitemap-links">
         <a href="index.html">Portfolio Home</a> •
+        <a href="projects.html">Projects</a> •
         <a href="digital-citizenship.html">Digital Citizenship</a> •
         <a href="internet.html">The Internet</a> •
         <a href="software.html">Software</a> •
