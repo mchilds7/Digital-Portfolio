@@ -361,6 +361,14 @@ button:not(:disabled),[role="button"]{cursor:pointer}
     .unit-status { flex: 0 0 auto; font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: .3rem .7rem; border-radius: 999px; }
     .status-live { background: rgba(16,185,129,.16); color: #34d399; border: 1px solid rgba(16,185,129,.4); }
     .status-soon { background: rgba(148,163,184,.12); color: var(--text-muted); border: 1px solid rgba(148,163,184,.3); }
+    .viewer-bar { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .viewer-bar h2 { flex: 1 1 260px; font-size: 1.3rem; margin: 0; line-height: 1.3; }
+    .viewer-btn { display: inline-flex; align-items: center; gap: .4rem; padding: .55rem 1rem; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); font-weight: 600; font-size: .9rem; text-decoration: none; cursor: pointer; }
+    .viewer-btn:hover { border-color: rgba(168,85,247,.7); }
+    .viewer-frame { position: relative; }
+    .viewer-frame iframe { width: 100%; height: 80vh; min-height: 560px; border: 1px solid var(--border-color); border-radius: 14px; background: #fff; display: block; }
+    .viewer-note { margin-top: .75rem; font-size: .9rem; color: var(--text-muted); }
+    .unit-link[data-embed]::after { content: " ▸"; }
   </style>
 </head>
 <body>
@@ -447,6 +455,21 @@ button:not(:disabled),[role="button"]{cursor:pointer}
 
       </div>
     </section>
+
+    <section id="viewer" class="section" hidden>
+      <div class="container">
+        <div class="viewer-bar">
+          <button type="button" class="viewer-btn" id="viewer-back">← All units</button>
+          <h2 id="viewer-title">Project</h2>
+          <a class="viewer-btn" id="viewer-open" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
+          <button type="button" class="viewer-btn" id="viewer-full">⛶ Full screen</button>
+        </div>
+        <div class="viewer-frame">
+          <iframe id="viewer-iframe" title="Unit project site" loading="lazy" allow="fullscreen; clipboard-write" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation allow-modals"></iframe>
+        </div>
+        <p class="viewer-note">This project is shown inside my portfolio. If it looks blank, the site may not allow embedding, so use <strong>Open in new tab</strong>.</p>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -471,5 +494,33 @@ button:not(:disabled),[role="button"]{cursor:pointer}
     </div>
   </footer>
   <script src="script.js"></script>
+  <script>
+  (function(){
+    var viewer=document.getElementById('viewer'),units=document.getElementById('units'),frame=document.getElementById('viewer-iframe');
+    if(!viewer)return;
+    function open(n,url,title,push){
+      document.getElementById('viewer-title').textContent=title;
+      var o=document.getElementById('viewer-open');o.href=url;
+      frame.src=url;viewer.hidden=false;
+      if(push)history.replaceState(null,'','#view-'+n);
+      viewer.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    function close(){
+      frame.src='about:blank';viewer.hidden=true;
+      history.replaceState(null,'','#units');units.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    document.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a[data-embed]');
+      if(a){e.preventDefault();open(a.getAttribute('data-unit'),a.getAttribute('data-embed'),a.getAttribute('data-title')||a.textContent.trim(),true)}
+    });
+    document.getElementById('viewer-back').addEventListener('click',close);
+    document.getElementById('viewer-full').addEventListener('click',function(){
+      var f=frame;(f.requestFullscreen||f.webkitRequestFullscreen||function(){}).call(f);
+    });
+    var m=location.hash.match(/^#view-(\d+)$/);
+    if(m){var a=document.querySelector('a[data-unit="'+m[1]+'"][data-embed]');if(a)open(m[1],a.getAttribute('data-embed'),a.getAttribute('data-title')||a.textContent.trim(),false)}
+  })();
+  </script>
+
 </body>
 </html>
