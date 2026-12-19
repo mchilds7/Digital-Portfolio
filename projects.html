@@ -369,6 +369,12 @@ button:not(:disabled),[role="button"]{cursor:pointer}
     .viewer-frame iframe { width: 100%; height: 80vh; min-height: 560px; border: 1px solid var(--border-color); border-radius: 14px; background: #fff; display: block; }
     .viewer-note { margin-top: .75rem; font-size: .9rem; color: var(--text-muted); }
     .unit-link[data-embed]::after { content: " ▸"; }
+    .lab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 380px)); gap: 2rem; justify-content: center; margin-top: 1.5rem; }
+    .movie-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 1rem; }
+    .movie-card video { width: 100%; aspect-ratio: 9 / 16; max-height: 78vh; background: #000; border-radius: 12px; display: block; object-fit: contain; }
+    .movie-card h3 { margin: .9rem 0 .25rem; font-size: 1.15rem; }
+    .movie-card p { margin: 0; color: var(--text-muted); font-size: .92rem; }
+    .movie-soon { display: grid; place-items: center; aspect-ratio: 9 / 16; max-height: 78vh; border: 2px dashed var(--border-color); border-radius: 12px; color: var(--text-muted); text-align: center; padding: 1rem; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -435,7 +441,7 @@ button:not(:disabled),[role="button"]{cursor:pointer}
         <ol class="unit-list" aria-label="Course projects by unit">
           <li class="unit-row" id="unit-2"><span class="unit-badge">Unit 2</span><div class="unit-body"><a class="unit-link" href="digital-citizenship.html">Digital Citizen Reflection</a></div><span class="unit-status status-live">Live</span></li>
           <li class="unit-row" id="unit-3"><span class="unit-badge">Unit 3</span><div class="unit-body"><a class="unit-link" href="internet.html">Internet Technologies and Interactive AI</a></div><span class="unit-status status-live">Live</span></li>
-          <li class="unit-row" id="unit-4"><span class="unit-badge">Unit 4</span><div class="unit-body"><span class="unit-name-pending">AI Agent for Movie Generation</span></div><span class="unit-status status-soon">Link coming soon</span></li>
+          <li class="unit-row" id="unit-4"><span class="unit-badge">Unit 4</span><div class="unit-body"><a class="unit-link" href="#view-4" data-lab="4">AI Agent for Movie Generation</a></div><span class="unit-status status-live">Live</span></li>
           <li class="unit-row" id="unit-5"><span class="unit-badge">Unit 5</span><div class="unit-body"><a class="unit-link" href="software.html">Programs and Apps Page</a></div><span class="unit-status status-live">Live</span></li>
           <li class="unit-row" id="unit-6"><span class="unit-badge">Unit 6</span><div class="unit-body"><a class="unit-link" href="security.html">Security, Ethics, and Password Protection</a></div><span class="unit-status status-live">Live</span></li>
           <li class="unit-row" id="unit-7"><span class="unit-badge">Unit 7</span><div class="unit-body"><a class="unit-link" href="io.html">Input and Output Devices</a></div><span class="unit-status status-live">Live</span></li>
@@ -454,6 +460,31 @@ button:not(:disabled),[role="button"]{cursor:pointer}
           <li class="unit-row" id="extra-hardware"><span class="unit-badge">Extra</span><div class="unit-body"><a class="unit-link" href="hardware.html">Computer Hardware</a></div><span class="unit-status status-live">Live</span></li>
         </ul>
 
+      </div>
+    </section>
+
+    <section id="movie-lab" class="section" hidden>
+      <div class="container">
+        <div class="viewer-bar">
+          <button type="button" class="viewer-btn" id="lab-back">← All units</button>
+          <h2>Unit 4: AI Agent for Movie Generation</h2>
+        </div>
+        <p class="section-desc" style="margin:0 0 .5rem">Movie Lab: short movies created with an AI video generator.</p>
+        <div class="lab-grid">
+          <div class="movie-card">
+            <video controls playsinline preload="metadata" poster="movie-1-poster.jpg" aria-label="Movie One">
+              <source src="movie-1.mp4" type="video/mp4">
+              Your browser can't play this video. <a href="movie-1.mp4">Download it</a>.
+            </video>
+            <h3>Movie One</h3>
+            <p>AI-generated short movie.</p>
+          </div>
+          <div class="movie-card">
+            <div class="movie-soon">Movie Two<br>coming soon</div>
+            <h3>Movie Two</h3>
+            <p>Coming soon.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -497,29 +528,37 @@ button:not(:disabled),[role="button"]{cursor:pointer}
   <script src="script.js"></script>
   <script>
   (function(){
-    var viewer=document.getElementById('viewer'),units=document.getElementById('units'),frame=document.getElementById('viewer-iframe');
+    var viewer=document.getElementById('viewer'),lab=document.getElementById('movie-lab'),units=document.getElementById('units'),frame=document.getElementById('viewer-iframe');
     if(!viewer)return;
-    function open(n,url,title,push){
+    function pauseAll(){document.querySelectorAll('#movie-lab video').forEach(function(v){v.pause()})}
+    function show(el){el.hidden=false;el.scrollIntoView({behavior:'smooth',block:'start'})}
+    function openSite(n,url,title,push){
+      pauseAll();lab.hidden=true;
       document.getElementById('viewer-title').textContent=title;
-      var o=document.getElementById('viewer-open');o.href=url;
-      frame.src=url;viewer.hidden=false;
-      if(push)history.replaceState(null,'','#view-'+n);
-      viewer.scrollIntoView({behavior:'smooth',block:'start'});
-    }
-    function close(){
+      document.getElementById('viewer-open').href=url;
+      frame.src=url;if(push)history.replaceState(null,'','#view-'+n);show(viewer)}
+    function openLab(push){
       frame.src='about:blank';viewer.hidden=true;
-      history.replaceState(null,'','#units');units.scrollIntoView({behavior:'smooth',block:'start'});
-    }
+      if(push)history.replaceState(null,'','#view-4');show(lab)}
+    function closeAll(){
+      pauseAll();frame.src='about:blank';viewer.hidden=true;lab.hidden=true;
+      history.replaceState(null,'','#units');units.scrollIntoView({behavior:'smooth',block:'start'})}
     document.addEventListener('click',function(e){
-      var a=e.target.closest&&e.target.closest('a[data-embed]');
-      if(a){e.preventDefault();open(a.getAttribute('data-unit'),a.getAttribute('data-embed'),a.getAttribute('data-title')||a.textContent.trim(),true)}
+      var t=e.target.closest?e.target:null;if(!t)return;
+      var a=t.closest('a[data-embed]');
+      if(a){e.preventDefault();openSite(a.getAttribute('data-unit'),a.getAttribute('data-embed'),a.getAttribute('data-title')||a.textContent.trim(),true);return}
+      var l=t.closest('a[data-lab]');
+      if(l){e.preventDefault();openLab(true)}
     });
-    document.getElementById('viewer-back').addEventListener('click',close);
+    document.getElementById('viewer-back').addEventListener('click',closeAll);
+    document.getElementById('lab-back').addEventListener('click',closeAll);
     document.getElementById('viewer-full').addEventListener('click',function(){
-      var f=frame;(f.requestFullscreen||f.webkitRequestFullscreen||function(){}).call(f);
-    });
+      (frame.requestFullscreen||frame.webkitRequestFullscreen||function(){}).call(frame)});
     var m=location.hash.match(/^#view-(\d+)$/);
-    if(m){var a=document.querySelector('a[data-unit="'+m[1]+'"][data-embed]');if(a)open(m[1],a.getAttribute('data-embed'),a.getAttribute('data-title')||a.textContent.trim(),false)}
+    if(m){
+      if(m[1]==='4')openLab(false);
+      else{var a=document.querySelector('a[data-unit="'+m[1]+'"][data-embed]');if(a)openSite(m[1],a.getAttribute('data-embed'),a.getAttribute('data-title')||a.textContent.trim(),false)}
+    }
   })();
   </script>
 
