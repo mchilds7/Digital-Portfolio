@@ -469,23 +469,19 @@ button:not(:disabled),[role="button"]{cursor:pointer}
           <button type="button" class="viewer-btn" id="lab-back">← All units</button>
           <h2>Unit 4: AI Agent for Movie Generation</h2>
         </div>
-        <p class="section-desc" style="margin:0 0 .5rem">Movie Lab: short movies created with an AI video generator.</p>
+        <p class="section-desc" style="margin:0 0 .5rem">Movie Lab: a short movie created with an AI video generator.</p>
         <div class="lab-grid">
           <div class="movie-card">
-            <video controls playsinline preload="metadata" poster="movie-1-poster.jpg" aria-label="Movie One">
-              <source src="movie-1.mp4" type="video/mp4">
-              Your browser can't play this video. <a href="movie-1.mp4">Download it</a>.
+            <video id="lab-video" controls playsinline preload="metadata" poster="movie-poster.jpg" aria-label="AI Agent for Movie Generation movie">
+              <source src="movie.mp4" type="video/mp4">
+              Your browser can't play this video. <a href="movie.mp4">Download it</a>.
             </video>
-            <h3>Movie One</h3>
-            <p>AI-generated short movie.</p>
-          </div>
-          <div class="movie-card">
-            <video controls playsinline preload="metadata" poster="movie-2-poster.jpg" aria-label="Movie Two">
-              <source src="movie-2.mp4" type="video/mp4">
-              Your browser can't play this video. <a href="movie-2.mp4">Download it</a>.
-            </video>
-            <h3>Movie Two</h3>
-            <p>AI-generated short movie.</p>
+            <h3>The Full Movie</h3>
+            <p>Part One and Part Two, joined by the transition “The AI Keeps Control.”</p>
+            <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem">
+              <button type="button" class="viewer-btn" data-seek="0">▶ Part One</button>
+              <button type="button" class="viewer-btn" data-seek="213.3">▶ Part Two</button>
+            </div>
           </div>
         </div>
       </div>
@@ -565,5 +561,12 @@ button:not(:disabled),[role="button"]{cursor:pointer}
   })();
   </script>
 
+  <script>
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-seek]');if(!b)return;
+    var v=document.getElementById('lab-video');if(!v)return;
+    v.currentTime=parseFloat(b.getAttribute('data-seek'));v.play();
+  });
+  </script>
 </body>
 </html>
