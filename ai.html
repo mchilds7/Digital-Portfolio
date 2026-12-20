@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive AI learning website: AI fundamentals, machine learning, generative AI, AI tools comparison, chatbot, image gallery, data analysis, AI agents, industries, ethics, quiz and videos.">
+  <title>AI Learning Website | Mekhi Childs</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Scoped Enhancements for Input and Output Devices */
+    .device-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .device-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+      position: relative;
+    }
+
+    .device-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      border-color: rgba(59, 130, 246, 0.4);
+    }
+
+    .device-media-wrap {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+
+    .device-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .device-card:hover .device-img {
+      transform: scale(1.05);
+    }
+
+    .category-floating-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      z-index: 2;
+    }
+
+    .badge-input {
+      background: rgba(30, 58, 138, 0.85);
+      color: #93c5fd;
+      border: 1px solid rgba(147, 197, 253, 0.3);
+    }
+
+    .badge-output {
+      background: rgba(88, 28, 135, 0.85);
+      color: #e9d5ff;
+      border: 1px solid rgba(233, 213, 255, 0.3);
+    }
+
+    .device-body {
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .device-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+
+    .device-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .device-icon-bubble {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+      background: var(--primary-light);
+      font-size: 1.15rem;
+    }
+
+    .device-summary {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+
+    .device-specs-box {
+      background: rgba(11, 15, 25, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      margin-top: auto;
+    }
+
+    .spec-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .spec-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .spec-label {
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+    }
+
+    .spec-value {
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Filter Controls */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.65rem 1.5rem;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 0.9rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .filter-btn:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+      border-color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 15px var(--primary-glow);
+    }
+
+    /* Architecture Flowchart Diagram */
+    .workflow-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 1.25rem;
+      position: relative;
+      margin-top: 2rem;
+    }
+
+    .workflow-step {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      transition: transform var(--transition-fast);
+    }
+
+    .workflow-step:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .workflow-step-num {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .workflow-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .workflow-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .workflow-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 0;
+    }
+
+    /* Comparison Table */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      margin-top: 2rem;
+    }
+
+    .io-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .io-table th {
+      background: rgba(17, 24, 39, 0.9);
+      color: var(--text-primary);
+      padding: 1rem 1.25rem;
+      font-weight: 700;
+      border-bottom: 2px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    .io-table td {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      vertical-align: middle;
+    }
+
+    .io-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .io-table tr:hover td {
+      background: rgba(59, 130, 246, 0.05);
+    }
+
+    .device-table-name {
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .table-pill {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .pill-input {
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+    }
+
+    .pill-output {
+      background: rgba(168, 85, 247, 0.2);
+      color: #c084fc;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+    }
+  </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🎓%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b0e14">
+<style id="site-polish">
+/* Site polish: smoother, more accessible, tidier */
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-wrap:break-word}
+img,svg,video,iframe{max-width:100%;height:auto}
+pre,code{white-space:pre-wrap;word-break:break-word}
+table{max-width:100%}
+::selection{background:rgba(168,85,247,.45);color:#fff}
+:focus-visible{outline:2px solid #a78bfa;outline-offset:3px;border-radius:4px}
+a,button{-webkit-tap-highlight-color:transparent}
+button:not(:disabled),[role="button"]{cursor:pointer}
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:100001;padding:10px 16px;background:#a855f7;color:#fff;border-radius:8px;font-weight:700;text-decoration:none}
+.skip-link:focus{left:8px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media print{.skip-link{display:none}}
+</style>
+<link rel="stylesheet" href="site-enhance.css">
+<script src="site-enhance.js" defer></script>
+
+  <style>
+    .tabs{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:1.25rem}
+    .tab-btn,.chip{padding:.55rem 1.1rem;border-radius:999px;border:1px solid var(--border-color);background:var(--bg-card);color:var(--text-primary);font-weight:600;cursor:pointer;font-size:.92rem}
+    .tab-btn.active,.chip.active{background:rgba(168,85,247,.22);border-color:#a855f7;color:#e9d5ff}
+    .panel{background:var(--bg-card);border:1px solid var(--border-color);border-radius:16px;padding:1.5rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.1rem}
+    .mini{background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;padding:1.1rem 1.2rem}
+    .mini h3{font-size:1.05rem;margin:0 0 .35rem}.mini p{margin:0 0 .5rem;color:var(--text-secondary);font-size:.95rem}
+    .mini .ex{font-size:.88rem;color:var(--text-muted)}
+    .pill{display:inline-block;font-size:.72rem;font-weight:700;padding:.15rem .6rem;border-radius:999px;background:rgba(168,85,247,.18);color:#c084fc;border:1px solid rgba(168,85,247,.4);margin-bottom:.5rem}
+    .nest{display:grid;place-items:center;margin:0 auto 1rem}
+    th.sort{cursor:pointer;user-select:none}th.sort:hover{color:#c084fc}
+    .chat{display:flex;flex-direction:column;height:480px;border:1px solid var(--border-color);border-radius:16px;background:var(--bg-card);overflow:hidden}
+    .chat-log{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.7rem}
+    .msg{max-width:85%;padding:.65rem .9rem;border-radius:14px;line-height:1.55;font-size:.95rem;white-space:pre-wrap}
+    .msg.bot{align-self:flex-start;background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.35)}
+    .msg.me{align-self:flex-end;background:rgba(168,85,247,.2);border:1px solid rgba(168,85,247,.45)}
+    .chat-in{display:flex;gap:.5rem;padding:.75rem;border-top:1px solid var(--border-color)}
+    .chat-in input,.field{flex:1;padding:.65rem .9rem;border-radius:10px;border:1px solid var(--border-color);background:#0b0e12;color:var(--text-primary);font-size:1rem}
+    .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:.8rem}
+    .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:1.1rem}
+    .gal figure{margin:0;background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;overflow:hidden}
+    .gal .ph{aspect-ratio:1/1;display:grid;place-items:center;text-align:center;padding:1rem;color:var(--text-muted);background:radial-gradient(circle at 50% 40%,#1e293b,#0b1220 75%);cursor:zoom-in}
+    .gal img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;cursor:zoom-in}
+    .gal figcaption{padding:.8rem 1rem;font-size:.88rem;color:var(--text-secondary)}
+    .gal figcaption b{color:var(--text-primary);display:block;margin-bottom:.2rem}
+    .gal .pr{font-style:italic;color:var(--text-muted)}
+    #lightbox{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.88);display:none;place-items:center;padding:1rem;cursor:zoom-out}
+    #lightbox.on{display:grid}#lightbox img{max-width:100%;max-height:92vh;border-radius:12px}
+    canvas{width:100%;max-width:760px;height:auto;background:#0b0e12;border:1px solid var(--border-color);border-radius:12px;display:block}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.7rem;margin:1rem 0}
+    .stat{background:#0b0e12;border:1px solid var(--border-color);border-radius:10px;padding:.7rem .9rem}.stat b{display:block;font-size:1.25rem;color:#c084fc}.stat span{font-size:.78rem;color:var(--text-muted)}
+    .ai-note{border-left:4px solid #06b6d4;background:rgba(6,182,212,.08);padding:.9rem 1.1rem;border-radius:8px;color:var(--text-secondary);margin-top:1rem}
+    .flow{max-width:760px;margin:0 auto 1.5rem}.flow svg{width:100%;height:auto}
+    .steps{list-style:none;padding:0;margin:.8rem 0 0;display:grid;gap:.5rem}
+    .steps li{padding:.6rem .9rem;border-radius:10px;border:1px solid var(--border-color);opacity:.25;transition:.4s}.steps li.on{opacity:1;border-color:#06b6d4;background:rgba(6,182,212,.1)}
+    .opt{display:block;width:100%;text-align:left;margin:.45rem 0;padding:.75rem 1rem;border-radius:10px;border:1px solid var(--border-color);background:#0b0e12;color:var(--text-primary);cursor:pointer;font-size:.98rem}
+    .opt:hover{border-color:#a855f7}.opt.ok{border-color:#10b981;background:rgba(16,185,129,.15)}.opt.bad{border-color:#f43f5e;background:rgba(244,63,94,.15)}
+    .bar{height:8px;border-radius:99px;background:#1f2937;overflow:hidden;margin-bottom:1rem}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a855f7,#06b6d4);transition:.3s}
+    .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:1.2rem}
+    .vid{background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;overflow:hidden}
+    .vid .frame{aspect-ratio:16/9;background:#000}.vid iframe,.vid video{width:100%;height:100%;border:0;display:block}
+    .vid .cap{padding:.8rem 1rem;font-size:.9rem;color:var(--text-secondary)}.vid .cap b{display:block;color:var(--text-primary)}
+    details.acc{background:var(--bg-card);border:1px solid var(--border-color);border-radius:12px;padding:.9rem 1.1rem;margin-bottom:.6rem}
+    details.acc summary{cursor:pointer;font-weight:700}details.acc p{margin:.6rem 0 0;color:var(--text-secondary)}
+    .chk label{display:flex;gap:.6rem;align-items:flex-start;padding:.5rem 0;color:var(--text-secondary);cursor:pointer}
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#hero">Skip to main content</a>
+  <header class="site-header" id="header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" title="Return to Main Portfolio"><span class="logo-symbol">&lt;/&gt;</span><span class="logo-text">Mekhi Digital Portfolio<span class="accent-dot">.</span></span></a>
+      <nav class="desktop-nav" aria-label="AI Learning Website navigation"><ul class="nav-links">
+          <li><a href="index.html" class="back-nav-link">← Portfolio Home</a></li>
+          <li><a href="projects.html" class="nav-link">📁 Projects</a></li>
+          <li><a href="#fundamentals" class="nav-link">Fundamentals</a></li>
+          <li><a href="#tools" class="nav-link">AI Tools</a></li>
+          <li><a href="#chatbot" class="nav-link">Chatbot</a></li>
+          <li><a href="#gallery" class="nav-link">Gallery</a></li>
+          <li><a href="#data-lab" class="nav-link">Data Lab</a></li>
+          <li><a href="#agents" class="nav-link">Agents</a></li>
+          <li><a href="#industries" class="nav-link">Industries</a></li>
+          <li><a href="#ethics" class="nav-link">Ethics</a></li>
+          <li><a href="#quiz" class="nav-link">Quiz</a></li>
+          <li><a href="#videos" class="nav-link">Videos</a></li>
+        </ul></nav>
+      <div class="nav-actions"><a href="index.html#contact" class="btn btn-secondary nav-cta">Contact</a>
+        <button type="button" id="menu-toggle" class="icon-btn mobile-only" aria-label="Open navigation menu">
+          <svg class="hamburger-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button></div>
+    </div>
+    <div id="mobile-menu" class="mobile-drawer"><ul class="mobile-nav-links">
+        <li><a href="index.html" class="mobile-nav-link">← Portfolio Home</a></li>
+        <li><a href="projects.html" class="mobile-nav-link">📁 Projects</a></li>
+        <li><a href="#fundamentals" class="mobile-nav-link">Fundamentals</a></li>
+        <li><a href="#tools" class="mobile-nav-link">AI Tools</a></li>
+        <li><a href="#chatbot" class="mobile-nav-link">Chatbot</a></li>
+        <li><a href="#gallery" class="mobile-nav-link">Gallery</a></li>
+        <li><a href="#data-lab" class="mobile-nav-link">Data Lab</a></li>
+        <li><a href="#agents" class="mobile-nav-link">Agents</a></li>
+        <li><a href="#industries" class="mobile-nav-link">Industries</a></li>
+        <li><a href="#ethics" class="mobile-nav-link">Ethics</a></li>
+        <li><a href="#quiz" class="mobile-nav-link">Quiz</a></li>
+        <li><a href="#videos" class="mobile-nav-link">Videos</a></li>
+      </ul><div class="mobile-drawer-footer"><a href="index.html#contact" class="btn btn-primary w-full">Connect with Mekhi</a></div></div>
+  </header>
+
+  <main>
+    <section id="hero" class="section hero-section">
+      <div class="container"><div class="section-header">
+        <p class="section-eyebrow">Unit 15 • Introduction to Technology</p>
+        <h1 class="section-title">AI Learning Website</h1><div class="section-divider"></div>
+        <p class="section-desc">An interactive guide to artificial intelligence: the fundamentals, AI tools, a chatbot, an image gallery, a data-analysis lab, AI agents, real-world industries, ethics, a 16-question quiz, and a video center.</p>
+      </div>
+      <div class="hero-cta-group" style="justify-content:center"><a href="#fundamentals" class="btn btn-primary">Start Learning ↓</a><a href="#chatbot" class="btn btn-secondary">Talk to the AI Tutor</a><a href="#quiz" class="btn btn-secondary">Take the Quiz</a></div></div>
+    </section>
+
+    <section id="fundamentals" class="section bg-alt"><div class="container">
+      <div class="section-header"><p class="section-eyebrow">1 · The Basics</p><h2 class="section-title">AI Fundamentals</h2><div class="section-divider"></div>
+        <p class="section-desc">Artificial intelligence, machine learning, deep learning and generative AI are nested ideas. Pick a topic to see how each one works.</p></div>
+      <div class="tabs" id="fund-tabs"></div>
+      <div class="panel" id="fund-panel"></div>
+    </div></section>
+
+    <section id="technologies" class="section"><div class="container">
+      <div class="section-header"><p class="section-eyebrow">2 · What AI Can Do</p><h2 class="section-title">AI Technologies &amp; Applications</h2><div class="section-divider"></div></div>
+      <div class="grid" id="tech-grid"></div>
+    </div></section>
+
+    <section id="tools" class="section bg-alt"><div class="container">
+      <div class="section-header"><p class="section-eyebrow">3 · Research</p><h2 class="section-title">AI Tools Research &amp; Comparison</h2><div class="section-divider"></div>
+        <p class="section-desc">Ten AI tools, each with a practical example. Filter by category, then compare them in the table (click a column title to sort).</p></div>
+      <div class="tabs" id="tool-filter"></div>
+      <div class="grid" id="tool-grid"></div>
+      <h3 style="margin:2.2rem 0 .8rem;text-align:center">Comparison Table</h3>
+      <div class="table-responsive"><table class="io-table" id="tool-table"><thead><tr></tr></thead><tbody></tbody></table></div>
+    </div></section>
+
+    <section id="chatbot" class="section"><div class="container">
+      <div class="section-header"><p class="section-eyebrow">4 · AI Application Project</p><h2 class="section-title">AI-Powered Chatbot: AI Tutor</h2><div class="section-divider"></div>
+        <p class="section-desc">Ask the AI Tutor about anything covered on this page. It remembers the conversation. For a live large language model, switch on <strong>Live AI mode</strong> and enter your own API key.</p></div>
+      <div style="max-width:760px;margin:0 auto">
+        <div class="chat"><div class="chat-log" id="chat-log" aria-live="polite"></div>
+          <form class="chat-in" id="chat-form"><input id="chat-input" placeholder="Ask: What is machine learning? · Explain neural networks · Tell me about AI ethics…" autocomplete="off" aria-label="Message"><button class="btn btn-primary" type="submit">Send</button></form></div>
+        <div class="row" id="chat-chips"></div>
+        <details class="acc" style="margin-top:1rem"><summary>⚡ Live AI mode (optional)</summary>
+          <p>Connect a real LLM. Your key is used only in this browser tab and is never saved or sent anywhere except the provider you choose.</p>
+          <div class="row"><select id="live-provider" class="field" style="flex:0 0 190px"><option value="anthropic">Anthropic (Claude)</option><option value="openai">OpenAI (GPT)</option></select><input id="live-key" class="field" type="password" placeholder="Paste API key" autocomplete="off"><button class="btn btn-secondary" id="live-toggle" type="button">Turn on</button></div>
+          <p id="live-status" style="margin-top:.6rem;font-size:.9rem">Status: built-in tutor</p></details>
+      </div>
+    </div></section>
+
+    <section id="gallery" class="section bg-alt"><div class="container">
+      <div class="section-header"><p class="section-eyebrow">5 · AI Application Project</p><h2 class="section-title">AI-Generated Image Gallery</h2><div class="section-divider"></div>
+        <p class="section-desc">Six images made with AI image generators from the text prompts shown under each one. Click an image to enlarge it.</p></div>
+      <div class="gal" id="gal"></div>
+    </div></section>
+
+    <section id="data-lab" class="section"><div class="container">
+      <div class="section-header"><p class="section-eyebrow">6 · AI Application Project</p><h2 class="section-title">AI-Assisted Data Analysis</h2><div class="section-divider"></div>
+        <p class="section-desc">Pick a dataset, or upload your own CSV with two numeric columns. The page calculates the statistics, draws a scatter plot with a line of best fit, and writes a plain-English summary the way an AI assistant would.</p></div>
+      <div class="panel">
+        <div class="row" style="margin-top:0"><select id="ds-pick" class="field" style="flex:0 0 280px"></select><label class="btn btn-secondary" style="cursor:pointer">Upload CSV<input id="ds-file" type="file" accept=".csv,text/csv" hidden></label><span id="ds-name" style="color:var(--text-muted);font-size:.9rem"></span></div>
+        <div class="stats" id="ds-stats"></div>
+        <canvas id="ds-canvas" width="760" height="420" aria-label="Scatter plot with line of best fit"></canvas>
+        <div class="ai-note" id="ds-ai"></div>
+        <details class="acc" style="margin-top:1rem"><summary>Prompt used with the AI assistant</summary><p>“Here is a table of study hours and exam scores for 24 students. Calculate the mean, median, correlation and line of best fit, explain what the relationship means in plain English, and warn me about what the data cannot prove.”</p></details>
+      </div>
+    </div></section>
+
+    <section id="agents" class="section bg-alt"><div class="container">
+      <div class="section-header"><p class="section-eyebrow">7 · AI Agent Project</p><h2 class="section-title">AI Agent Workflow &amp; Examples</h2><div class="section-divider"></div>
+        <p class="section-desc">An AI agent does not just answer. It takes a goal, makes a plan, uses tools, checks the result, and repeats until the job is done.</p></div>
+      <div class="flow"><svg viewBox="0 0 760 250" role="img" aria-label="AI agent workflow diagram: Goal, Plan, Use Tools, Observe, Reflect, Done" font-family="system-ui,sans-serif" font-size="15">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
+        <g fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#ar)"><path d="M130 70H190"/><path d="M310 70H370"/><path d="M490 70H550"/><path d="M610 100V150"/><path d="M550 175H490"/><path d="M370 175H310"/><path d="M430 100V148" stroke-dasharray="5 4"/><path d="M250 150V105" stroke-dasharray="5 4"/></g>
+        <g text-anchor="middle" fill="#fff" font-weight="700"><rect x="10" y="40" width="120" height="60" rx="12" fill="#7c3aed"/><text x="70" y="76">1 · Goal</text>
+        <rect x="190" y="40" width="120" height="60" rx="12" fill="#2563eb"/><text x="250" y="76">2 · Plan</text>
+        <rect x="370" y="40" width="120" height="60" rx="12" fill="#0891b2"/><text x="430" y="76">3 · Use Tools</text>
+        <rect x="550" y="40" width="120" height="60" rx="12" fill="#059669"/><text x="610" y="76">4 · Observe</text>
+        <rect x="550" y="150" width="120" height="50" rx="12" fill="#d97706"/><text x="610" y="181">5 · Reflect</text>
+        <rect x="370" y="150" width="120" height="50" rx="12" fill="#475569"/><text x="430" y="181">Goal met?</text>
+        <rect x="190" y="150" width="120" height="50" rx="12" fill="#16a34a"/><text x="250" y="181">6 · Done ✓</text></g>
+        <text x="380" y="232" text-anchor="middle" fill="#94a3b8" font-size="13">If the goal is not met, the agent revises the plan and loops back to step 2.</text></svg></div>
+      <div class="grid" id="agent-grid"></div>
+    </div></section>
+
+    <section id="industries" class="section"><div class="container">
+      <div class="section-header"><p class="section-eyebrow">8 · The Real World</p><h2 class="section-title">AI in Different Industries</h2><div class="section-divider"></div></div>
+      <div class="grid" id="ind-grid"></div>
+    </div></section>
+
+    <section id="ethics" class="section bg-alt"><div class="container">
+      <div class="section-header"><p class="section-eyebrow">9 · Responsible AI</p><h2 class="section-title">AI Ethics &amp; Responsible AI</h2><div class="section-divider"></div></div>
+      <div style="max-width:820px;margin:0 auto"><div id="ethics-acc"></div>
+        <div class="panel chk" style="margin-top:1.2rem"><h3 style="margin-top:0">My Responsible-Use Checklist <span id="chk-score" class="pill" style="margin-left:.5rem">0 / 6</span></h3><div id="chk"></div></div></div>
+    </div></section>
+
+    <section id="quiz" class="section"><div class="container">
+      <div class="section-header"><p class="section-eyebrow">10 · Test Yourself</p><h2 class="section-title">Interactive AI Quiz</h2><div class="section-divider"></div><p class="section-desc">16 questions covering everything above.</p></div>
+      <div class="panel" style="max-width:760px;margin:0 auto"><div class="bar"><i id="q-bar"></i></div><div id="q-box"></div></div>
+    </div></section>
+
+    <section id="videos" class="section bg-alt"><div class="container">
+      <div class="section-header"><p class="section-eyebrow">11 · Watch &amp; Learn</p><h2 class="section-title">Educational Video Center</h2><div class="section-divider"></div></div>
+      <div class="vids" id="vid-grid"></div>
+      <h3 style="margin:2.4rem 0 .8rem;text-align:center">AI-Assisted Teaching Video</h3>
+      <div style="max-width:820px;margin:0 auto" class="vid"><div class="frame"><video controls preload="metadata" poster="ai-teaching-poster.jpg" crossorigin="anonymous"><source src="ai-teaching-video.mp4" type="video/mp4"><track kind="subtitles" src="ai-teaching-video.vtt" srclang="en" label="English" default>Your browser can’t play this video.</video></div>
+        <div class="cap"><b>Introduction to AI: A Guided Lesson</b>AI-assisted narration, on-screen subtitles and step-by-step demonstrations. Use the CC button to turn subtitles on or off.</div></div>
+    </div></section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-container">
+    <div class="footer-brand"><span class="logo-symbol">&lt;/&gt;</span><span class="logo-text">Mekhi Digital Portfolio<span class="accent-dot">.</span></span></div>
+    <div class="footer-sitemap-links"><a href="index.html">Portfolio Home</a> • <a href="projects.html">Projects</a> • <a href="digital-citizenship.html">Digital Citizenship</a> • <a href="internet.html">The Internet</a> • <a href="software.html">Software Guide</a> • <a href="hardware.html">Computer Hardware</a> • <a href="storage.html">Storage Devices</a> • <a href="security.html">Security Guide</a> • <a href="io.html">Input &amp; Output Devices</a> • <a href="ai.html">AI Learning Website</a></div>
+    <p class="copyright">© 2026 Mekhi Childs. Introduction to Technology, Caldwell University.</p>
+    <div class="footer-actions"><a href="#hero" class="back-to-top" title="Back to top">Back to top ↑</a></div>
+  </div></footer>
+  <script src="script.js"></script>
+  <script>
+(function(){
+var $=function(s,r){return(r||document).querySelector(s)};
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+/* ---------- 1. Fundamentals ---------- */
+var FUND=[
+{k:0,t:'Artificial Intelligence',h:'<p><strong>Artificial intelligence (AI)</strong> is the ability of a computer system to do tasks that normally need human intelligence, such as learning, reasoning, understanding language and recognizing images.</p><ul><li><strong>Narrow AI</strong> does one job well (spam filters, voice assistants, recommendations). All AI in use today is narrow.</li><li><strong>General AI</strong> would match human ability across any task. It does not exist yet.</li><li>The term was coined at the 1956 Dartmouth workshop. Chess champion Garry Kasparov lost to IBM’s Deep Blue in 1997, and deep learning took off after 2012.</li></ul>'},
+{k:2,t:'Machine Learning & Deep Learning',h:'<p><strong>Machine learning (ML)</strong> lets computers find patterns in data instead of following hand-written rules. <strong>Deep learning (DL)</strong> is a kind of ML that uses neural networks with many layers.</p><ul><li><strong>Supervised learning:</strong> learns from labeled examples (photos tagged “cat” or “dog”).</li><li><strong>Unsupervised learning:</strong> finds groups in unlabeled data (customer segments).</li><li><strong>Reinforcement learning:</strong> learns by trial, reward and penalty (game-playing AI).</li><li><strong>Neural networks:</strong> layers of simple connected “neurons” whose weights are adjusted during training until the output is accurate. More layers let them learn complex patterns such as faces and speech.</li><li><strong>Overfitting:</strong> memorizing the training data instead of learning general patterns.</li></ul>'},
+{k:3,t:'Generative AI & LLMs',h:'<p><strong>Generative AI</strong> creates new content: text, images, audio, video and code. A <strong>large language model (LLM)</strong> is trained on huge amounts of text to predict the next word (token), which lets it write, summarize, translate and answer questions.</p><ul><li><strong>Transformers</strong> (introduced in 2017) use “attention” to weigh which words matter most. They power modern LLMs.</li><li><strong>Diffusion models</strong> create images by starting with noise and gradually shaping it into a picture that matches a text prompt.</li><li><strong>Prompts</strong> are the instructions you give. Clear context, a goal and an example give better results.</li><li><strong>Hallucinations:</strong> confident answers that are false. Always verify important facts.</li></ul>'}];
+function nestSvg(a){var L=['Artificial Intelligence','Machine Learning','Deep Learning','Generative AI / LLMs'],R=[150,115,80,45],C=['#7c3aed','#2563eb','#0891b2','#059669'],s='<svg viewBox="0 0 300 310" width="260" role="img" aria-label="AI contains machine learning, which contains deep learning, which contains generative AI">';
+ for(var i=0;i<4;i++){var on=(a===0?i===0:a===2?i===1||i===2:i===3);s+='<circle cx="150" cy="'+(300-R[i])+'" r="'+R[i]+'" fill="'+C[i]+'" fill-opacity="'+(on?.55:.18)+'" stroke="'+C[i]+'" stroke-width="2"/><text x="150" y="'+(300-2*R[i]+19)+'" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="system-ui,sans-serif">'+L[i]+'</text>'}return s+'</svg>'}
+var ft=$('#fund-tabs'),fp=$('#fund-panel');
+function showF(i){[].forEach.call(ft.children,function(b,j){b.classList.toggle('active',j===i)});var f=FUND[i];fp.innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;align-items:center"><div>'+f.h+'</div><div class="nest">'+nestSvg(f.k)+'</div></div>'}
+FUND.forEach(function(f,i){var b=el('button','tab-btn',f.t);b.type='button';b.onclick=function(){showF(i)};ft.appendChild(b)});showF(0);
+/* ---------- 2. Technologies ---------- */
+var TECH=[['🗣️','Natural Language Processing','Lets computers read, write and understand human language.','Chatbots, translation, email spam filters'],['👁️','Computer Vision','Lets computers “see” and interpret images and video.','Face unlock, medical scan analysis, self-checkout'],['🎙️','Speech Recognition','Turns spoken words into text and back into speech.','Voice assistants, live captions, dictation'],['⭐','Recommendation Systems','Predict what you may like from your past behavior.','Streaming suggestions, online shopping, music playlists'],['🤖','Robotics & Autonomous Systems','Combine sensors and AI to act in the physical world.','Warehouse robots, drones, driver-assistance features'],['🎨','Generative Models','Create new text, images, audio, video and code.','Writing helpers, image generators, code assistants']];
+$('#tech-grid').innerHTML=TECH.map(function(t){return'<div class="mini"><div style="font-size:1.8rem">'+t[0]+'</div><h3>'+t[1]+'</h3><p>'+t[2]+'</p><div class="ex"><strong>Applications:</strong> '+t[3]+'</div></div>'}).join('');
+/* ---------- 3. Tools ---------- */
+var TOOLS=[
+['ChatGPT','OpenAI','Chatbot','Writing, brainstorming, Q&A, images and voice','Very versatile, large ecosystem of features','Can state wrong facts with confidence','Paste my essay outline and ask for three counter-arguments to make my thesis stronger.'],
+['Claude','Anthropic','Chatbot','Reading long documents, writing, coding','Handles long documents carefully and explains its reasoning','Can be cautious; still needs fact-checking','Upload a long reading and ask for a summary with key terms and review questions.'],
+['Gemini','Google','Chatbot','Multimodal help and Google Workspace tasks','Works with Docs, Gmail and Drive','Features differ by account type','Ask it to turn lecture notes from a Google Doc into flashcards.'],
+['Microsoft Copilot','Microsoft','Productivity','Word, Excel, PowerPoint and Outlook help','Built into the Microsoft 365 apps','Works best inside the Microsoft ecosystem','Turn a finished Word report into a first-draft slide deck.'],
+['GitHub Copilot','GitHub / Microsoft','Coding','Code completion inside your editor','Suggests code as you type','Suggestions can be wrong or insecure','Write the comment “function that checks password strength” and review the code it suggests.'],
+['Cursor','Anysphere','Coding','Editing a whole project with AI','AI-first editor that understands many files','Every change must be reviewed','Ask it to add a dark-mode toggle to my website and read the changes before accepting.'],
+['Perplexity','Perplexity AI','Research','Quick research with cited sources','Shows links next to its answers','Citations still need checking','Research “how do VPNs work” and open the cited pages for my paper.'],
+['NotebookLM','Google','Research','Studying from your own documents','Answers grounded in the sources you upload','Only knows what you upload','Upload class notes and generate a study guide and practice questions.'],
+['Midjourney','Midjourney','Image','Stylized art and concept images','Strong artistic quality','Needs prompt practice; usage rules apply','Generate poster concepts for my digital citizenship project.'],
+['Runway','Runway','Video','Short AI-generated video clips','Turns text or images into video','Clips are short and cost credits','Animate a still image into a 10-second scene for a project video.']];
+var cats=['All'].concat(TOOLS.map(function(t){return t[2]}).filter(function(c,i,a){return a.indexOf(c)===i})),cat='All',tf=$('#tool-filter');
+function renderTools(){[].forEach.call(tf.children,function(b){b.classList.toggle('active',b.textContent===cat)});
+ $('#tool-grid').innerHTML=TOOLS.filter(function(t){return cat==='All'||t[2]===cat}).map(function(t){return'<div class="mini"><span class="pill">'+t[2]+'</span><h3>'+t[0]+' <span style="font-weight:400;color:var(--text-muted);font-size:.85rem">by '+t[1]+'</span></h3><p>'+t[3]+'.</p><div class="ex"><strong>Practical example:</strong> '+t[6]+'</div></div>'}).join('');renderTable()}
+cats.forEach(function(c){var b=el('button','tab-btn',c);b.type='button';b.onclick=function(){cat=c;renderTools()};tf.appendChild(b)});
+var sortCol=0,sortDir=1,HEAD=['Tool','Maker','Category','Best for','Strength','Limitation'];
+function renderTable(){var th=$('#tool-table thead tr');th.innerHTML='';HEAD.forEach(function(h,i){var c=el('th','sort',h+(sortCol===i?(sortDir>0?' ▲':' ▼'):''));c.onclick=function(){sortDir=sortCol===i?-sortDir:1;sortCol=i;renderTable()};th.appendChild(c)});
+ var rows=TOOLS.filter(function(t){return cat==='All'||t[2]===cat}).slice().sort(function(a,b){return a[sortCol].localeCompare(b[sortCol])*sortDir});
+ $('#tool-table tbody').innerHTML=rows.map(function(t){return'<tr>'+t.slice(0,6).map(function(c,i){return'<td>'+(i===0?'<strong>'+c+'</strong>':c)+'</td>'}).join('')+'</tr>'}).join('')}
+renderTools();
+/* ---------- 4. Chatbot ---------- */
+var KB=[
+[/^(hi|hello|hey|yo|good (morning|afternoon|evening))\b/,'Hi! I’m the AI Tutor. Ask me about AI, machine learning, neural networks, LLMs, AI tools, agents, ethics or industries.'],
+[/how are you|what'?s up/,'I’m running well, thanks! What would you like to learn about AI today?'],
+[/thank|thx/,'You’re welcome! Want to try the quiz when you’re ready?'],
+[/who (made|built|created) you|what are you|your name/,'I’m the AI Tutor on Mekhi’s AI Learning page. I’m a knowledge-based chatbot. Turn on Live AI mode below to chat with a real large language model.'],
+[/(what is|define|explain|tell me about)?\s*(artificial intelligence|\bai\b)\s*\??$|what is ai/,'Artificial intelligence is the ability of a computer system to do tasks that normally need human intelligence, like learning, reasoning, understanding language and recognizing images. Today’s AI is “narrow”: it does specific jobs well.','Narrow AI does one job (spam filtering, recommendations). General AI, which would match humans across all tasks, does not exist yet.'],
+[/machine learning|\bml\b|supervised|unsupervised|reinforcement/,'Machine learning lets computers learn patterns from data instead of following hand-written rules. There are three main types: supervised (labeled examples), unsupervised (finding groups) and reinforcement learning (trial, reward and penalty).','Example: a spam filter learns from thousands of emails marked “spam” or “not spam” and then predicts for new emails.'],
+[/deep learning|neural network|neuron|backprop/,'Deep learning uses neural networks with many layers of connected “neurons”. During training the connection weights are adjusted until the network’s outputs are accurate. This is what powers image recognition, speech recognition and modern chatbots.','Training repeats a loop: make a prediction, measure the error, then nudge the weights to reduce it. That is called backpropagation with gradient descent.'],
+[/generative|gen ?ai/,'Generative AI creates new content such as text, images, audio, video and code, by learning patterns from huge datasets.','Text models are LLMs. Image models often use diffusion, which starts from noise and shapes it into a picture that matches your prompt.'],
+[/\bllm\b|large language|transformer|token|gpt|chatgpt/,'A large language model is trained on huge amounts of text to predict the next word (token). Transformers use “attention” to decide which words matter most, which makes the output fluent and context-aware.','LLMs don’t “know” facts like a database. They predict likely text, which is why they can hallucinate and why you should verify answers.'],
+[/prompt/,'A prompt is the instruction you give an AI. Good prompts give a clear goal, context, the format you want and an example. Try: “Act as a tutor. Explain photosynthesis to a 9th grader in 5 bullet points.”','Iterating helps: ask for a revision, add constraints, or give feedback on the first answer.'],
+[/hallucinat/,'A hallucination is when an AI gives a confident answer that is false or invented. It happens because models predict plausible text, not verified truth. Check important claims with reliable sources.'],
+[/bias|fair/,'AI bias happens when training data or design choices reflect unfair patterns, so the system treats some groups worse. Fixes include diverse data, testing across groups, human review and transparency.'],
+[/ethic|responsible|privacy|deepfake|academic integrity|cheat/,'Responsible AI means fairness, privacy, transparency, accountability, safety and honesty. In school: follow your class AI rules, disclose AI help, verify facts, and never share private information with AI tools.','Deepfakes are AI-made fake media that imitate real people. Never create or share them to mislead or harm.'],
+[/agent/,'An AI agent takes a goal, makes a plan, uses tools (search, calendar, code), observes the results, reflects on whether the goal is met and repeats. See the workflow diagram and the two agent examples on this page.'],
+[/compare|which tool|best (ai )?tool|tools?\b/,'See the tools section: ChatGPT, Claude and Gemini for general chat, Copilot for Microsoft apps, GitHub Copilot and Cursor for coding, Perplexity and NotebookLM for research, Midjourney for images, Runway for video.'],
+[/image|diffusion|midjourney|dall/,'AI image generators turn text prompts into pictures, often using diffusion models. Detailed prompts (subject, style, lighting, mood) give better results. Check the gallery for examples.'],
+[/data (analysis|science)|correlation|regression|statistic/,'AI can help analyze data by computing statistics, spotting patterns and explaining results in plain language. In the Data Lab, a line of best fit shows the relationship between two variables. Remember: correlation does not prove causation.'],
+[/industr|health|finance|jobs?|careers?|education|farm|agricultur|transport/,'AI is used in healthcare (reading scans), finance (fraud detection), education (adaptive tutoring), transportation (driver assistance), manufacturing (predictive maintenance), agriculture, retail and entertainment. See the industries section for benefits and risks.'],
+[/quiz|test me/,'Head to the quiz section: 16 questions with instant feedback and a final score. Good luck!'],
+[/turing/,'The Turing Test, proposed by Alan Turing in 1950, asks whether a machine can converse so well that a human can’t tell it from a person.'],
+[/agi|general intelligence|sentient|conscious/,'Artificial general intelligence (AGI) would match human ability across any task. It remains hypothetical. Today’s AI has no feelings or consciousness. It finds patterns in data.']];
+var log=$('#chat-log'),inp=$('#chat-input'),last=null,hist=[],live=null;
+function say(c,t){var m=el('div','msg '+c);m.textContent=t;log.appendChild(m);log.scrollTop=log.scrollHeight;return m}
+function local(q){var s=q.toLowerCase().trim();
+ if(/^(more|tell me more|go on|continue|explain( more)?|why|example|give me an example)\??$/.test(s))return last&&last.more?(function(m){last.more=null;return m})(last.more):last?'I’ve covered the main points. Ask me something more specific, or pick a new topic.':'Sure! What topic would you like more on?';
+ for(var i=0;i<KB.length;i++)if(KB[i][0].test(s)){last={more:KB[i][2]||null};return KB[i][1]}
+ return'I’m not sure about that one. I know AI basics, machine learning, deep learning, LLMs, prompts, hallucinations, bias, ethics, agents, AI tools, images, data analysis and industries. Try one of the suggestion buttons, or turn on Live AI mode for open-ended questions.'}
+function liveCall(msgs){var prov=$('#live-provider').value,key=$('#live-key').value.trim(),SYS='You are a friendly, accurate AI tutor for a college student learning about artificial intelligence. Keep answers under 150 words and use simple language.';
+ if(prov==='anthropic')return fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:500,system:SYS,messages:msgs})}).then(function(r){return r.json()}).then(function(d){if(d.error)throw new Error(d.error.message);return d.content[0].text});
+ return fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'content-type':'application/json','authorization':'Bearer '+key},body:JSON.stringify({model:'gpt-4o-mini',max_tokens:500,messages:[{role:'system',content:SYS}].concat(msgs)})}).then(function(r){return r.json()}).then(function(d){if(d.error)throw new Error(d.error.message);return d.choices[0].message.content})}
+$('#chat-form').addEventListener('submit',function(e){e.preventDefault();var q=inp.value.trim();if(!q)return;inp.value='';say('me',q);
+ if(live){hist.push({role:'user',content:q});var w=say('bot','…');liveCall(hist.slice(-10)).then(function(t){w.textContent=t;hist.push({role:'assistant',content:t})}).catch(function(er){w.textContent='Live AI error: '+er.message+'. Check your key or turn Live AI mode off.';hist.pop()})}
+ else setTimeout(function(){say('bot',local(q))},350)});
+$('#live-toggle').onclick=function(){if(live){live=null;this.textContent='Turn on';$('#live-status').textContent='Status: built-in tutor'}else{if(!$('#live-key').value.trim()){$('#live-status').textContent='Enter an API key first.';return}live=true;hist=[];this.textContent='Turn off';$('#live-status').textContent='Status: Live AI mode ON ('+$('#live-provider').selectedOptions[0].text+')'}};
+['What is AI?','Explain neural networks','What is a hallucination?','Tell me about AI ethics','What is an AI agent?'].forEach(function(t){var b=el('button','chip',t);b.type='button';b.onclick=function(){inp.value=t;$('#chat-form').dispatchEvent(new Event('submit',{cancelable:true}))};$('#chat-chips').appendChild(b)});
+say('bot','Hi! I’m the AI Tutor. Ask me about AI, machine learning, neural networks, LLMs, tools, agents, ethics or industries. 👋');
+/* ---------- 5. Gallery ---------- */
+var GAL_TOOL='AI image generator';
+var GAL=[['AI Tutor Robot','A friendly robot tutor helping a college student at a desk, warm lighting, digital art'],['Neural Network Brain','A glowing neural network shaped like a human brain, deep blue and purple, ultra detailed'],['Future Campus','A futuristic university campus with students and helper drones at sunset, wide angle'],['Data Landscape','A mountain landscape made of flowing data charts and light, vaporwave style'],['Responsible AI','A human hand and a robot hand balancing a glowing scale, minimalist illustration'],['AI Agent at Work','A small helpful AI agent character juggling a calendar, magnifying glass and code window, 3D render']];
+$('#gal').innerHTML=GAL.map(function(g,i){var f='images/ai-gallery/ai-'+(i+1)+'.jpg';return'<figure><img src="'+f+'" alt="AI-generated image: '+g[0]+'" loading="lazy" onerror="this.outerHTML=\'<div class=ph>Image coming soon<br><small>'+f+'</small></div>\'"><figcaption><b>'+(i+1)+'. '+g[0]+'</b>Made with: '+GAL_TOOL+'<div class="pr">Prompt: “'+g[1]+'”</div></figcaption></figure>'}).join('');
+var lb=el('div');lb.id='lightbox';lb.innerHTML='<img alt="">';document.body.appendChild(lb);
+document.addEventListener('click',function(e){var i=e.target;if(i.tagName==='IMG'&&i.closest('#gal')){lb.firstChild.src=i.src;lb.classList.add('on')}else if(lb.classList.contains('on'))lb.classList.remove('on')});
+/* ---------- 6. Data lab ---------- */
+var DS={
+study:{name:'Study hours vs. exam score (24 students, sample data)',xl:'Study hours per week',yl:'Exam score',x:[1,1.5,2,2,2.5,3,3,3.5,4,4,4.5,5,5,5.5,6,6,6.5,7,7,7.5,8,8,9,10],y:[52,50,58,55,60,63,68,66,72,70,74,79,75,82,80,86,85,88,84,91,90,93,94,97]},
+screen:{name:'Daily screen time vs. hours of sleep (22 people, sample data)',xl:'Screen time (hours/day)',yl:'Sleep (hours)',x:[1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9,9.5,10,10.5,11,12],y:[8.6,8.4,8.3,8.1,8,7.9,7.7,7.6,7.3,7.4,7,6.9,6.8,6.5,6.6,6.2,6.1,5.9,5.8,5.6,5.5,5.2]}};
+function mean(a){return a.reduce(function(s,v){return s+v},0)/a.length}
+function median(a){var s=a.slice().sort(function(p,q){return p-q}),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2}
+function analyze(x,y){var n=x.length,mx=mean(x),my=mean(y),sxy=0,sxx=0,syy=0;for(var i=0;i<n;i++){sxy+=(x[i]-mx)*(y[i]-my);sxx+=Math.pow(x[i]-mx,2);syy+=Math.pow(y[i]-my,2)}
+ var r=sxy/Math.sqrt(sxx*syy),m=sxy/sxx;return{n:n,mx:mx,my:my,medy:median(y),r:r,r2:r*r,m:m,b:my-m*mx}}
+function f2(v){return(Math.round(v*100)/100).toString()}
+function draw(d,a){var c=$('#ds-canvas'),g=c.getContext('2d'),W=c.width,H=c.height,P=55;g.clearRect(0,0,W,H);
+ var x0=Math.min.apply(0,d.x),x1=Math.max.apply(0,d.x),y0=Math.min.apply(0,d.y),y1=Math.max.apply(0,d.y),py=(y1-y0)*.1||1;y0-=py;y1+=py;
+ function X(v){return P+(v-x0)/((x1-x0)||1)*(W-P-20)}function Y(v){return H-P-(v-y0)/((y1-y0)||1)*(H-P-20)}
+ g.strokeStyle='#334155';g.fillStyle='#94a3b8';g.font='12px system-ui';g.lineWidth=1;
+ for(var i=0;i<=5;i++){var vx=x0+(x1-x0)*i/5,vy=y0+(y1-y0)*i/5;g.beginPath();g.moveTo(X(vx),20);g.lineTo(X(vx),H-P);g.stroke();g.beginPath();g.moveTo(P,Y(vy));g.lineTo(W-20,Y(vy));g.stroke();g.textAlign='center';g.fillText(f2(vx),X(vx),H-P+16);g.textAlign='right';g.fillText(f2(vy),P-6,Y(vy)+4)}
+ g.textAlign='center';g.fillStyle='#e2e8f0';g.font='13px system-ui';g.fillText(d.xl,W/2,H-10);g.save();g.translate(14,H/2);g.rotate(-Math.PI/2);g.fillText(d.yl,0,0);g.restore();
+ g.strokeStyle='#06b6d4';g.lineWidth=2.5;g.beginPath();g.moveTo(X(x0),Y(a.m*x0+a.b));g.lineTo(X(x1),Y(a.m*x1+a.b));g.stroke();
+ g.fillStyle='#a855f7';d.x.forEach(function(v,i){g.beginPath();g.arc(X(v),Y(d.y[i]),5,0,6.283);g.fill()})}
+function show(d){var a=analyze(d.x,d.y);$('#ds-name').textContent=d.name;
+ $('#ds-stats').innerHTML=[['Data points',a.n],['Mean of X',f2(a.mx)],['Mean of Y',f2(a.my)],['Median of Y',f2(a.medy)],['Correlation (r)',f2(a.r)],['R²',f2(a.r2)],['Slope',f2(a.m)],['Intercept',f2(a.b)]].map(function(s){return'<div class="stat"><b>'+s[1]+'</b><span>'+s[0]+'</span></div>'}).join('');
+ draw(d,a);var ar=Math.abs(a.r),st=ar>=.8?'a strong':ar>=.5?'a moderate':'a weak',dir=a.r>=0?'positive':'negative';
+ $('#ds-ai').innerHTML='<strong>🤖 AI-style summary:</strong> There is '+st+' '+dir+' relationship between “'+d.xl+'” and “'+d.yl+'” (r = '+f2(a.r)+'). The line of best fit says that for each 1-unit increase in X, Y changes by about '+f2(a.m)+' on average, and X explains about '+Math.round(a.r2*100)+'% of the variation in Y. For example, at X = '+f2(a.mx)+' the model predicts Y ≈ '+f2(a.m*a.mx+a.b)+'.<br><br><strong>Caution:</strong> correlation does not prove causation, and '+a.n+' data points is a small sample. Other factors may also matter.'}
+var pick=$('#ds-pick');Object.keys(DS).forEach(function(k){var o=el('option',null,DS[k].name);o.value=k;pick.appendChild(o)});
+pick.onchange=function(){show(DS[pick.value])};
+$('#ds-file').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var L=String(r.result).split(/\r?\n/).filter(Boolean).map(function(l){return l.split(',').map(function(c){return c.trim()})}),hd=L[0],hasH=isNaN(parseFloat(hd[0]))||isNaN(parseFloat(hd[1])),rows=hasH?L.slice(1):L,x=[],y=[];
+ rows.forEach(function(c){var a=parseFloat(c[0]),b=parseFloat(c[1]);if(!isNaN(a)&&!isNaN(b)){x.push(a);y.push(b)}});
+ if(x.length<3){$('#ds-ai').textContent='Could not read at least 3 rows of two numeric columns. Please check your CSV.';return}
+ show({name:'Your upload: '+f.name+' ('+x.length+' rows)',xl:hasH?hd[0]:'X',yl:hasH?hd[1]:'Y',x:x,y:y})};r.readAsText(f)};
+show(DS.study);
+/* ---------- 7. Agents ---------- */
+var AG=[
+{t:'📅 Study Planner Agent',goal:'Build a two-week study plan for my finals.',tools:'Calendar, syllabus reader, reminders',s:['<b>Plan:</b> list the exams, find free time, split topics by difficulty.','<b>Tool (calendar):</b> reads my class and work schedule.','<b>Tool (syllabus reader):</b> finds 3 exams and the chapters each one covers.','<b>Observe:</b> week 2 is overloaded with two exams two days apart.','<b>Reflect:</b> goal not met, so rebalance and start the hardest subject earlier.','<b>Act:</b> creates 25-minute study blocks and sets reminders.','<b>Done ✓:</b> shows the plan and asks me to approve it.']},
+{t:'🔎 Research Assistant Agent',goal:'Write a one-page summary of how VPNs work, with sources.',tools:'Web search, page reader, citation checker',s:['<b>Plan:</b> make 3 search queries, collect 5 sources, then outline.','<b>Tool (web search):</b> finds guides from security companies and universities.','<b>Tool (page reader):</b> extracts the main points from each page.','<b>Observe:</b> two sources disagree about encryption strength.','<b>Reflect:</b> goal not met, so check a third, more reliable source.','<b>Act:</b> drafts the summary with citations next to each claim.','<b>Done ✓:</b> delivers the draft and flags the claim I should verify myself.']}];
+$('#agent-grid').innerHTML=AG.map(function(a,i){return'<div class="panel"><span class="pill">Agent example '+(i+1)+'</span><h3 style="margin:.2rem 0 .4rem">'+a.t+'</h3><p style="margin:0 0 .3rem"><strong>Goal:</strong> '+a.goal+'</p><p style="margin:0;color:var(--text-muted);font-size:.9rem"><strong>Tools:</strong> '+a.tools+'</p><ol class="steps" id="st'+i+'">'+a.s.map(function(s){return'<li>'+s+'</li>'}).join('')+'</ol><div class="row"><button type="button" class="btn btn-primary" data-run="'+i+'">▶ Run simulation</button></div></div>'}).join('');
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-run]');if(!b)return;var L=[].slice.call($('#st'+b.getAttribute('data-run')).children);L.forEach(function(l){l.classList.remove('on')});b.disabled=true;
+ L.forEach(function(l,i){setTimeout(function(){l.classList.add('on');if(i===L.length-1)b.disabled=false},i*900)})});
+/* ---------- 8. Industries ---------- */
+var IND=[['🏥','Healthcare','Helps doctors spot problems in X-rays and scans.','Earlier detection','Patient privacy and uneven accuracy'],['💳','Finance','Detects unusual card activity to stop fraud.','Faster fraud protection','Biased loan decisions'],['🎓','Education','Adaptive tutors adjust practice to each student.','Personalized learning','Over-reliance and cheating'],['🚗','Transportation','Driver-assist features and smarter route planning.','Fewer crashes, less traffic','Safety in rare situations'],['🏭','Manufacturing','Predicts machine failures and inspects quality with cameras.','Less downtime and waste','Job changes for workers'],['🌾','Agriculture','Drones and sensors track crop health and water needs.','Higher yields, less water','Cost for small farms'],['🛍️','Retail','Recommends products and forecasts demand.','Better stock and suggestions','Tracking customer behavior'],['🎬','Entertainment','Suggests shows and helps create effects and music.','New creative tools','Fake media and creator rights']];
+$('#ind-grid').innerHTML=IND.map(function(i){return'<div class="mini"><div style="font-size:1.8rem">'+i[0]+'</div><h3>'+i[1]+'</h3><p>'+i[2]+'</p><div class="ex"><strong>Benefit:</strong> '+i[3]+'<br><strong>Risk:</strong> '+i[4]+'</div></div>'}).join('');
+/* ---------- 9. Ethics ---------- */
+var ET=[['⚖️ Fairness & bias','AI learns from data made by people, so it can copy unfair patterns. Example: a hiring tool trained mostly on past male hires may rank women lower. Fix it with diverse data, testing across groups and human review.'],['🔒 Privacy & data protection','AI systems collect and learn from personal data. Never paste passwords, ID numbers or other people’s private details into an AI tool, and read what a service does with your data.'],['🔍 Transparency & explainability','People should know when they are dealing with AI and understand, at least in general terms, how a decision was made. “Black box” systems are hard to challenge.'],['🧑‍⚖️ Accountability','Humans and organizations, not the AI, are responsible for what an AI system does. Important decisions about health, jobs or justice need human oversight.'],['🛡️ Safety, misinformation & deepfakes','AI can create realistic fake images, voices and videos. Check sources, look for signs of manipulation, and never create or share fake media meant to deceive or harm.'],['🎓 Academic integrity','Follow your class rules for AI. Use it to learn (explain, quiz, give feedback), disclose when it helped, and do your own thinking. Submitting AI work as your own is cheating.']];
+$('#ethics-acc').innerHTML=ET.map(function(e){return'<details class="acc"><summary>'+e[0]+'</summary><p>'+e[1]+'</p></details>'}).join('');
+var CK=['I check AI answers against reliable sources.','I never share private information with AI tools.','I say when AI helped me.','I follow my class’s AI rules and do my own thinking.','I watch for bias and unfair assumptions.','I never make misleading fake media of real people.'];
+$('#chk').innerHTML=CK.map(function(c,i){return'<label><input type="checkbox" data-c="'+i+'"> '+c+'</label>'}).join('');
+$('#chk').addEventListener('change',function(){$('#chk-score').textContent=$('#chk').querySelectorAll('input:checked').length+' / '+CK.length});
+/* ---------- 10. Quiz ---------- */
+var Q=[
+['Which term is the broadest?',['Artificial intelligence','Machine learning','Deep learning','Generative AI'],0,'AI is the umbrella. ML is part of AI, DL is part of ML, and generative AI is built mostly on DL.'],
+['Machine learning systems mainly learn from…',['Hand-written rules only','Patterns in data','Random guessing','Human emotions'],1,'ML finds patterns in data instead of following only explicit rules.'],
+['Supervised learning uses…',['Unlabeled data only','Rewards and penalties','Labeled examples','No data'],2,'Supervised learning trains on examples with the correct answers attached.'],
+['What does “deep” mean in deep learning?',['Very secret','Many layers in the neural network','Slow to run','Needs deep water cooling'],1,'Deep networks have many layers of neurons.'],
+['A large language model is trained mainly to…',['Predict the next word (token)','Store a list of facts','Draw pictures','Browse the web'],0,'Next-token prediction on huge text datasets is the core LLM task.'],
+['Which architecture powers most modern LLMs?',['Decision tree','Transformer','Spreadsheet','Search index'],1,'Transformers use attention to weigh the importance of words.'],
+['An AI “hallucination” is…',['A slow response','A confident answer that is false','A security attack','A picture glitch only'],1,'Models predict plausible text, so they sometimes invent facts.'],
+['A prompt is…',['The AI’s hardware','A virus','The instructions or input you give an AI','A type of data label'],2,'Prompts guide what the AI produces.'],
+['Which tool answers mainly from documents you upload?',['Midjourney','NotebookLM','Runway','GitHub Copilot'],1,'NotebookLM grounds answers in your uploaded sources.'],
+['Which tool suggests code inside your code editor?',['GitHub Copilot','Perplexity','Midjourney','Runway'],0,'GitHub Copilot offers completions as you type.'],
+['What makes an AI agent different from a simple chatbot?',['It never uses tools','It plans and takes actions toward a goal','It only answers once','It has no memory of the task'],1,'Agents plan, use tools, observe results and repeat.'],
+['In the agent workflow, what comes after “Observe”?',['Reflect on whether the goal is met','Delete the goal','Shut down','Skip to the beginning without checking'],0,'After observing, the agent reflects and decides to finish or revise the plan.'],
+['AI bias often comes from…',['Training data that reflects unfair patterns','Too much electricity','Slow internet','Bright screens'],0,'Biased data or design choices produce biased results.'],
+['The best way to treat an important AI fact is to…',['Trust it fully','Verify it with reliable sources','Ignore it','Post it immediately'],1,'AI can be wrong, so verify important claims.'],
+['In the Data Lab, a strong correlation means…',['One thing definitely causes the other','The two variables move together, but cause is not proven','The data is fake','The line is always flat'],1,'Correlation shows a relationship, not causation.'],
+['A deepfake is…',['A faster computer chip','AI-made fake media imitating a real person','A type of encryption','A school policy'],1,'Deepfakes use AI to fake real people’s faces or voices, which can mislead and harm.']];
+var qi=0,score=0,qb=$('#q-box'),qbar=$('#q-bar');
+function qShow(){if(qi>=Q.length){var p=Math.round(score/Q.length*100);qbar.style.width='100%';qb.innerHTML='<h3 style="margin-top:0">Quiz complete! 🎉</h3><p style="font-size:1.4rem"><strong>'+score+' / '+Q.length+'</strong> ('+p+'%)</p><p>'+(p>=90?'Outstanding! You know your AI.':p>=70?'Great work! Review the explanations to lock it in.':'Good start. Revisit the sections above and try again.')+'</p><button class="btn btn-primary" type="button" id="q-again">Try again</button>';$('#q-again').onclick=function(){qi=0;score=0;qShow()};return}
+ var q=Q[qi];qbar.style.width=(qi/Q.length*100)+'%';qb.innerHTML='<p style="color:var(--text-muted);margin:0 0 .4rem">Question '+(qi+1)+' of '+Q.length+'</p><h3 style="margin:0 0 .8rem">'+q[0]+'</h3><div id="q-opts">'+q[1].map(function(o,i){return'<button type="button" class="opt" data-i="'+i+'">'+o+'</button>'}).join('')+'</div><p id="q-fb" style="min-height:1.5em;color:var(--text-secondary)"></p>'}
+qb.addEventListener('click',function(e){var o=e.target.closest('.opt');if(o&&!o.disabled){var q=Q[qi],i=+o.getAttribute('data-i'),opts=qb.querySelectorAll('.opt');opts.forEach(function(b){b.disabled=true});opts[q[2]].classList.add('ok');if(i===q[2])score++;else o.classList.add('bad');
+  $('#q-fb').innerHTML=(i===q[2]?'✅ Correct! ':'❌ Not quite. ')+q[3]+'<br><button type="button" class="btn btn-secondary" id="q-next" style="margin-top:.8rem">'+(qi===Q.length-1?'See score':'Next →')+'</button>'}
+ if(e.target.id==='q-next'){qi++;qShow()}});
+qShow();
+/* ---------- 11. Videos ---------- */
+var V=[['aircAruvnKk','But what is a neural network?','3Blue1Brown · about 19 min','A visual introduction to how neural networks recognize handwritten digits.'],['G2fqAlgmoPo','What Is Generative AI and How Does It Work?','Google Cloud Tech','Explains generative AI, how it relates to machine learning, and its uses.'],['zjkBMFhNj_g','Intro to Large Language Models','Andrej Karpathy · about 1 hour','A talk on what LLMs are, how they are trained and where they are going.']];
+$('#vid-grid').innerHTML=V.map(function(v){return'<div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/'+v[0]+'" title="'+v[1]+'" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="cap"><b>'+v[1]+'</b>'+v[2]+'<br>'+v[3]+'</div></div>'}).join('');
+})();
+  </script>
+</body>
+</html>
