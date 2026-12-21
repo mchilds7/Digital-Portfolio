@@ -449,11 +449,17 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
 
       const name = document.getElementById('name').value.trim();
-      
-      // Provide positive user feedback
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      // Open the visitor's email app with the message ready to send
+      const body = `${message}\n\nFrom: ${name} (${email})`;
+      window.location.href = `mailto:mchilds@caldwell.edu?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
       formAlert.className = 'form-alert success';
       formAlert.style.display = 'block';
-      formAlert.textContent = `Thank you, ${name}! Your message has been received. I will be in touch soon.`;
+      formAlert.textContent = `Thank you, ${name}! Your email app should open with your message ready to send to Mekhi.`;
 
       // Reset form
       contactForm.reset();
